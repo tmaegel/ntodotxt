@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:ntodotxt/common/misc.dart';
+import 'package:ntodotxt/common/widget/buttons.dart';
 import 'package:ntodotxt/common/widget/context_selector.dart';
 import 'package:ntodotxt/common/widget/filter_selector.dart';
 import 'package:ntodotxt/common/widget/group_by_selector.dart';
@@ -43,7 +44,7 @@ class FilterDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     return DraggableScrollableSheet(
       initialChildSize: 0.95,
-      minChildSize: 0.15,
+      minChildSize: 0.25,
       maxChildSize: 0.95,
       expand: false,
       builder: (BuildContext context, ScrollController scrollController) {
@@ -53,11 +54,12 @@ class FilterDialog extends StatelessWidget {
             controller: scrollController,
             children: [
               ListTile(
-                contentPadding: const EdgeInsets.fromLTRB(24.0, 8.0, 24.0, 4.0),
+                contentPadding: const EdgeInsets.fromLTRB(24.0, 8.0, 16.0, 4.0),
                 title: Text(
                   'Filter',
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
+                trailing: CloseIconButton(),
               ),
               const Divider(),
               Padding(

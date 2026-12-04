@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:ntodotxt/common/misc.dart';
+import 'package:ntodotxt/common/widget/buttons.dart';
 import 'package:ntodotxt/common/widget/chip.dart';
 import 'package:ntodotxt/filter/state/filter_cubit.dart' show FilterCubit;
 import 'package:ntodotxt/todo/model/todo_model.dart' show Priority;
@@ -65,7 +66,7 @@ class PriorityTagDialogState<T extends PriorityTagDialog> extends State<T> {
   Widget build(BuildContext context) {
     return DraggableScrollableSheet(
       initialChildSize: 0.5,
-      minChildSize: 0.15,
+      minChildSize: 0.25,
       maxChildSize: 0.95,
       expand: false,
       builder: (BuildContext context, ScrollController scrollController) {
@@ -75,11 +76,12 @@ class PriorityTagDialogState<T extends PriorityTagDialog> extends State<T> {
             controller: scrollController,
             children: [
               ListTile(
-                contentPadding: const EdgeInsets.fromLTRB(24.0, 8.0, 24.0, 4.0),
+                contentPadding: const EdgeInsets.fromLTRB(24.0, 8.0, 16.0, 4.0),
                 title: Text(
                   widget.title,
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
+                trailing: CloseIconButton(),
               ),
               if (tags.isNotEmpty) const Divider(),
               if (tags.isNotEmpty)

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:ntodotxt/common/misc.dart';
+import 'package:ntodotxt/common/widget/buttons.dart';
 import 'package:ntodotxt/common/widget/chip.dart';
 
 class Tag {
@@ -77,7 +78,7 @@ class TagDialogState<T extends TagDialog> extends State<T> {
   Widget build(BuildContext context) {
     return DraggableScrollableSheet(
       initialChildSize: widget.addTags == true ? 0.95 : 0.5,
-      minChildSize: 0.15,
+      minChildSize: 0.25,
       maxChildSize: 0.95,
       expand: false,
       builder: (BuildContext context, ScrollController scrollController) {
@@ -87,11 +88,12 @@ class TagDialogState<T extends TagDialog> extends State<T> {
             controller: scrollController,
             children: [
               ListTile(
-                contentPadding: const EdgeInsets.fromLTRB(24.0, 8.0, 24.0, 4.0),
+                contentPadding: const EdgeInsets.fromLTRB(24.0, 8.0, 16.0, 4.0),
                 title: Text(
                   widget.title,
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
+                trailing: CloseIconButton(),
               ),
               const Divider(),
               if (widget.addTags)

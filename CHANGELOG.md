@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Cancel button for dialogs #123
+
 ### Fix
 
 - Android’s three-button navigation bar could obscure items #128
