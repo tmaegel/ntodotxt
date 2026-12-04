@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.21.0] - 2026-12-04
+
 ### Added
 
 - Cancel button for dialogs #123
@@ -528,7 +530,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Intiial release
 
-[unreleased]: https://github.com/tmaegel/ntodotxt/compare/v0.20.0...HEAD
+[unreleased]: https://github.com/tmaegel/ntodotxt/compare/v0.21.0...HEAD
+[0.21.0]: https://github.com/tmaegel/ntodotxt/compare/v0.20.0...v0.21.0
 [0.20.0]: https://github.com/tmaegel/ntodotxt/compare/v0.19.3...v0.20.0
 [0.19.3]: https://github.com/tmaegel/ntodotxt/compare/v0.19.2...v0.19.3
 [0.19.2]: https://github.com/tmaegel/ntodotxt/compare/v0.19.1...v0.19.2
