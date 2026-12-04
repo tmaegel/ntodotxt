@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:ntodotxt/common/misc.dart';
-import 'package:ntodotxt/drawer/widget/drawer.dart';
 import 'package:ntodotxt/filter/state/filter_cubit.dart';
 import 'package:ntodotxt/filter/state/filter_list_bloc.dart';
 import 'package:ntodotxt/filter/state/filter_list_state.dart';
@@ -99,24 +98,4 @@ class NarrowLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => child;
-}
-
-class WideLayout extends StatelessWidget {
-  final Widget child;
-
-  const WideLayout({
-    required this.child,
-    super.key,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        const NavigationRailDrawer(),
-        const VerticalDivider(width: 2),
-        Expanded(child: child),
-      ],
-    );
-  }
 }

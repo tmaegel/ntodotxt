@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:ntodotxt/common/widget/chip.dart';
 import 'package:ntodotxt/filter/model/filter_model.dart';
 import 'package:ntodotxt/filter/repository/filter_repository.dart';
@@ -234,6 +233,6 @@ class TodoSearchTile extends StatelessWidget {
   }
 
   void _onTapAction(BuildContext context) {
-    context.pushNamed('todo-edit', extra: todo);
+    Navigator.of(context).pushNamed('/todo/edit', arguments: todo);
   }
 }

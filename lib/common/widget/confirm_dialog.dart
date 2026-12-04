@@ -22,7 +22,7 @@ class ConfirmationDialog extends StatelessWidget {
     required String cancelLabel,
   }) async {
     bool? result = await showDialog<bool>(
-      useRootNavigator: false,
+      useRootNavigator: true,
       context: context,
       barrierDismissible: false, // User must tap button.
       builder: (BuildContext context) => ConfirmationDialog(

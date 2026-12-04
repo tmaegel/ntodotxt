@@ -16,7 +16,7 @@ class InfoDialog extends StatelessWidget {
     required String message,
   }) async {
     return await showDialog<void>(
-      useRootNavigator: false,
+      useRootNavigator: true,
       context: context,
       barrierDismissible: true,
       builder: (BuildContext context) => InfoDialog(

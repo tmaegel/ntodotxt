@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:ntodotxt/common/misc.dart' show SnackBarHandler;
 import 'package:ntodotxt/common/widget/app_bar.dart';
 import 'package:ntodotxt/common/widget/chip.dart';
@@ -126,7 +125,7 @@ class FilterDialogWrapper extends StatelessWidget {
                 actionLabel: 'Continue',
               )) {
                 if (context.mounted) {
-                  context.pop();
+                  Navigator.of(context).pop();
                 }
               }
             } else {
@@ -154,7 +153,7 @@ class FilterDialogWrapper extends StatelessWidget {
                 }
               }
               if (context.mounted) {
-                context.pop();
+                Navigator.of(context).pop();
               }
             }
           },
@@ -189,7 +188,7 @@ class SaveFilterIconButton extends StatelessWidget {
               }
               if (context.mounted) {
                 SnackBarHandler.info(context, 'Filter saved');
-                context.pop();
+                Navigator.of(context).pop();
               }
             },
           ),
@@ -221,7 +220,7 @@ class DeleteFilterIconButton extends StatelessWidget {
               await context.read<FilterCubit>().delete(state.filter);
               if (context.mounted) {
                 SnackBarHandler.info(context, 'Filter has been deleted');
-                context.pop();
+                Navigator.of(context).pop();
               }
             }
           },

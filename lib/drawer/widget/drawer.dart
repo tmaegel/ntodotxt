@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:ntodotxt/common/misc.dart';
 import 'package:ntodotxt/drawer/state/drawer_cubit.dart';
 import 'package:ntodotxt/drawer/state/drawer_state.dart';
@@ -20,77 +19,6 @@ class DrawerDestination {
     required this.selectedIcon,
     required this.onTap,
   });
-}
-
-class NavigationRailDrawer extends StatelessWidget {
-  const NavigationRailDrawer({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return BlocBuilder<DrawerCubit, DrawerState>(
-      builder: (BuildContext context, DrawerState drawerState) {
-        return BlocBuilder<FilterListBloc, FilterListState>(
-          builder: (BuildContext context, FilterListState filterListState) {
-            List<DrawerDestination> destinations = <DrawerDestination>[
-              DrawerDestination(
-                label: 'Todos',
-                icon: const Icon(Icons.checklist_outlined),
-                selectedIcon: const Icon(Icons.checklist),
-                onTap: (BuildContext context) => context.goNamed('todo-list'),
-              ),
-              DrawerDestination(
-                label: 'Filters',
-                icon: const Icon(Icons.filter_list_outlined),
-                selectedIcon: const Icon(Icons.filter_list),
-                onTap: (BuildContext context) => context.goNamed('filter-list'),
-              ),
-              for (Filter filter in filterListState.filterList)
-                DrawerDestination(
-                  label: 'Filter: ${filter.name}',
-                  icon: const Icon(Icons.star_outline),
-                  selectedIcon: const Icon(Icons.star),
-                  onTap: (BuildContext context) =>
-                      context.goNamed('todo-list', extra: filter),
-                ),
-              DrawerDestination(
-                label: 'Settings',
-                icon: const Icon(Icons.settings_outlined),
-                selectedIcon: const Icon(Icons.settings),
-                onTap: (BuildContext context) => context.goNamed('settings'),
-              ),
-            ];
-
-            return NavigationRail(
-              extended: true,
-              selectedIndex: drawerState.index,
-              groupAlignment: -1,
-              onDestinationSelected: (int index) {
-                final DrawerDestination d = destinations[index];
-                // Navigate if location will be changed only.
-                if (drawerState.index != index) {
-                  context.read<DrawerCubit>().next(index);
-                  d.onTap(context);
-                }
-              },
-              labelType: NavigationRailLabelType.none,
-              destinations: <NavigationRailDestination>[
-                for (DrawerDestination d in destinations)
-                  NavigationRailDestination(
-                    label: Text(
-                      d.label,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    icon: d.icon,
-                    selectedIcon: d.selectedIcon,
-                  ),
-              ],
-            );
-          },
-        );
-      },
-    );
-  }
 }
 
 class BottomSheetNavigationDrawer extends StatelessWidget {
@@ -114,14 +42,18 @@ class BottomSheetNavigationDrawer extends StatelessWidget {
                     icon: const Icon(Icons.checklist_outlined),
                     selectedIcon: const Icon(Icons.checklist),
                     onTap: (BuildContext context) =>
-                        context.goNamed('todo-list'),
+                        Navigator.of(context).pushReplacementNamed(
+                          '/todo',
+                        ),
                   ),
                   DrawerDestination(
                     label: 'Filters',
                     icon: const Icon(Icons.filter_list_outlined),
                     selectedIcon: const Icon(Icons.filter_list),
                     onTap: (BuildContext context) =>
-                        context.goNamed('filter-list'),
+                        Navigator.of(context).pushReplacementNamed(
+                          '/filter',
+                        ),
                   ),
                   for (Filter filter in filterListState.filterList)
                     DrawerDestination(
@@ -129,14 +61,17 @@ class BottomSheetNavigationDrawer extends StatelessWidget {
                       icon: const Icon(Icons.star_outline),
                       selectedIcon: const Icon(Icons.star),
                       onTap: (BuildContext context) =>
-                          context.goNamed('todo-list', extra: filter),
+                          Navigator.of(context).pushReplacementNamed(
+                            '/todo',
+                            arguments: filter,
+                          ),
                     ),
                   DrawerDestination(
                     label: 'Settings',
                     icon: const Icon(Icons.settings_outlined),
                     selectedIcon: const Icon(Icons.settings),
                     onTap: (BuildContext context) =>
-                        context.pushNamed('settings'),
+                        Navigator.of(context).pushNamed('/settings'),
                   ),
                 ];
 
@@ -167,12 +102,13 @@ class BottomSheetNavigationDrawer extends StatelessWidget {
                               ),
                               shape: const StadiumBorder(),
                               onTap: () {
-                                // Navigate if location will be changed only.
-                                if (drawerState.index != index) {
-                                  context.read<DrawerCubit>().next(index);
-                                  d.onTap(context);
+                                if (drawerState.index == index) {
+                                  Navigator.pop(context);
+                                  return;
                                 }
-                                Navigator.pop(context);
+                                // Navigate if location will be changed only.
+                                context.read<DrawerCubit>().next(index);
+                                Navigator.pop<DrawerDestination>(context, d);
                               },
                             ),
                           ),

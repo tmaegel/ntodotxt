@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:ntodotxt/common/misc.dart' show SnackBarHandler;
 import 'package:ntodotxt/common/widget/app_bar.dart';
 import 'package:ntodotxt/common/widget/chip.dart';
@@ -160,7 +159,7 @@ class TodoDialogWrapper extends StatelessWidget {
                 actionLabel: 'Continue',
               )) {
                 if (context.mounted) {
-                  context.pop();
+                  Navigator.of(context).pop();
                 }
               }
             } else {
@@ -189,7 +188,7 @@ class TodoDialogWrapper extends StatelessWidget {
                 }
               }
               if (context.mounted) {
-                context.pop();
+                Navigator.of(context).pop();
               }
             }
           },
@@ -260,7 +259,7 @@ class SaveTodoIconButton extends StatelessWidget {
               );
               if (context.mounted) {
                 SnackBarHandler.info(context, 'Todo saved');
-                context.pop();
+                Navigator.of(context).pop();
               }
             },
           ),
@@ -294,7 +293,7 @@ class DeleteTodoIconButton extends StatelessWidget {
               );
               if (context.mounted) {
                 SnackBarHandler.info(context, 'Todo has been deleted');
-                context.pop();
+                Navigator.of(context).pop();
               }
             }
           },

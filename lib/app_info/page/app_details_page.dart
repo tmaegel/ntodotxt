@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:ntodotxt/common/constants/app.dart';
 import 'package:ntodotxt/common/widget/app_bar.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -64,7 +63,8 @@ class AppInfoView extends StatelessWidget {
             leading: const Icon(Icons.shield_outlined),
             title: const Text('Licence'),
             subtitle: const Text('MIT License'),
-            onTap: () => context.pushNamed('licenses'),
+            onTap: () =>
+                Navigator.of(context).pushNamed('/settings/app-info/licenses'),
           ),
         ],
       ),

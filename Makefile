@@ -4,7 +4,8 @@ APP_ID = "de.tnmgl.ntodotxt"
 FDROID_REPO = "${HOME}/Downloads/nosync/fdroiddata"
 
 licenses:
-	dart run dart_pubspec_licenses:generate
+	dart pub global activate dart_pubspec_licenses
+	FLUTTER_ROOT="$(CURDIR)/.flutter" generate
 
 icon:
 	flutter pub run flutter_launcher_icons

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
-import 'package:ntodotxt/common/misc.dart' show PopScopeDrawer, SnackBarHandler;
+import 'package:ntodotxt/common/misc.dart' show SnackBarHandler;
 import 'package:ntodotxt/common/widget/app_bar.dart';
 import 'package:ntodotxt/common/widget/chip.dart';
 import 'package:ntodotxt/common/widget/confirm_dialog.dart';
@@ -26,39 +25,38 @@ class _FilterListPageState extends ScollToTopViewState<FilterListPage> {
   Widget build(BuildContext context) {
     return BlocBuilder<FilterListBloc, FilterListState>(
       builder: (BuildContext context, FilterListState state) {
-        return PopScopeDrawer(
-          child: Scaffold(
-            body: CustomScrollView(
-              key: const PageStorageKey<String>('filter-list'),
-              controller: scrollController,
-              slivers: [
-                MainSliverAppBar(
-                  title: 'Filters',
-                  subtitle: '${state.filterList.length} filter(s)',
+        return Scaffold(
+          body: CustomScrollView(
+            key: const PageStorageKey<String>('filter-list'),
+            controller: scrollController,
+            slivers: [
+              MainSliverAppBar(
+                title: 'Filters',
+                subtitle: '${state.filterList.length} filter(s)',
+              ),
+              SliverList(
+                delegate: SliverChildBuilderDelegate(
+                  (BuildContext context, int index) {
+                    return FilterListTile(filter: state.filterList[index]);
+                  },
+                  childCount: state.filterList.length,
                 ),
-                SliverList(
-                  delegate: SliverChildBuilderDelegate(
-                    (BuildContext context, int index) {
-                      return FilterListTile(filter: state.filterList[index]);
-                    },
-                    childCount: state.filterList.length,
-                  ),
-                ),
-              ],
-            ),
-            drawer: Container(),
-            floatingActionButton: scrolledDown
-                ? FloatingActionButton.small(
-                    tooltip: 'Go to top',
-                    child: const Icon(Icons.keyboard_arrow_up),
-                    onPressed: () => scrollToTop(),
-                  )
-                : FloatingActionButton(
-                    tooltip: 'Add filter',
-                    child: const Icon(Icons.add),
-                    onPressed: () => context.pushNamed('filter-create'),
-                  ),
+              ),
+            ],
           ),
+          drawer: Container(),
+          floatingActionButton: scrolledDown
+              ? FloatingActionButton.small(
+                  tooltip: 'Go to top',
+                  child: const Icon(Icons.keyboard_arrow_up),
+                  onPressed: () => scrollToTop(),
+                )
+              : FloatingActionButton(
+                  tooltip: 'Add filter',
+                  child: const Icon(Icons.add),
+                  onPressed: () =>
+                      Navigator.of(context).pushNamed('/filter/create'),
+                ),
         );
       },
     );
@@ -133,7 +131,9 @@ class FilterListTile extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
             ),
             subtitle: _buildSubtitle(),
-            onTap: () => context.pushNamed('filter-edit', extra: filter),
+            onTap: () => Navigator.of(
+              context,
+            ).pushNamed('/filter/edit', arguments: filter),
           ),
         );
       },

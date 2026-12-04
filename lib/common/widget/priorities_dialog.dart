@@ -124,6 +124,7 @@ class FilterPriorityTagDialog extends PriorityTagDialog {
   }) async {
     await showModalBottomSheet<void>(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true,
       builder: (BuildContext context) => FilterPriorityTagDialog(
         cubit: cubit,
@@ -181,6 +182,7 @@ class TodoPriorityTagDialog extends PriorityTagDialog {
   }) async {
     await showModalBottomSheet<void>(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true,
       builder: (BuildContext context) => TodoPriorityTagDialog(
         cubit: cubit,

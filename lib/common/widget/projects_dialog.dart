@@ -25,6 +25,7 @@ class FilterProjectTagDialog extends TagDialog {
   }) async {
     await showModalBottomSheet<void>(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true,
       builder: (BuildContext context) => FilterProjectTagDialog(
         cubit: cubit,
@@ -83,6 +84,7 @@ class TodoProjectTagDialog extends TagDialog {
   }) async {
     await showModalBottomSheet<void>(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true,
       builder: (BuildContext context) => TodoProjectTagDialog(
         cubit: cubit,

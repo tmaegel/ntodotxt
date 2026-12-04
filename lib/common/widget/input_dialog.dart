@@ -19,7 +19,7 @@ class InputDialog extends StatelessWidget {
     String? value,
   }) async {
     return await showDialog<String?>(
-      useRootNavigator: false,
+      useRootNavigator: true,
       context: context,
       barrierDismissible: false, // User must tap button.
       builder: (BuildContext context) =>
