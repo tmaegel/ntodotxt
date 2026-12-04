@@ -210,26 +210,28 @@ class TodoList extends StatelessWidget {
                 .groupedTodoList(
                   filterState.filter,
                 );
-            return SliverList.builder(
-              key: const PageStorageKey('TodoList'),
-              itemCount: sectionList.length,
-              itemBuilder: (BuildContext context, int index) {
-                String section = sectionList.keys.elementAt(index);
-                Iterable<Todo> todoList = sectionList[section]!;
-                return Column(
-                  children: [
-                    ListTile(
-                      key: PageStorageKey<String>(section),
-                      title: Text(
-                        section,
-                        style: Theme.of(context).textTheme.titleSmall,
+            return SliverSafeArea(
+              sliver: SliverList.builder(
+                key: const PageStorageKey('TodoList'),
+                itemCount: sectionList.length,
+                itemBuilder: (BuildContext context, int index) {
+                  String section = sectionList.keys.elementAt(index);
+                  Iterable<Todo> todoList = sectionList[section]!;
+                  return Column(
+                    children: [
+                      ListTile(
+                        key: PageStorageKey<String>(section),
+                        title: Text(
+                          section,
+                          style: Theme.of(context).textTheme.titleSmall,
+                        ),
                       ),
-                    ),
-                    for (var todo in todoList) TodoListTile(todo: todo),
-                    if (index < sectionList.length - 1) const Divider(),
-                  ],
-                );
-              },
+                      for (var todo in todoList) TodoListTile(todo: todo),
+                      if (index < sectionList.length - 1) const Divider(),
+                    ],
+                  );
+                },
+              ),
             );
           },
         );

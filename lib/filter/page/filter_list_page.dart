@@ -34,12 +34,14 @@ class _FilterListPageState extends ScollToTopViewState<FilterListPage> {
                 title: 'Filters',
                 subtitle: '${state.filterList.length} filter(s)',
               ),
-              SliverList(
-                delegate: SliverChildBuilderDelegate(
-                  (BuildContext context, int index) {
-                    return FilterListTile(filter: state.filterList[index]);
-                  },
-                  childCount: state.filterList.length,
+              SliverSafeArea(
+                sliver: SliverList(
+                  delegate: SliverChildBuilderDelegate(
+                    (BuildContext context, int index) {
+                      return FilterListTile(filter: state.filterList[index]);
+                    },
+                    childCount: state.filterList.length,
+                  ),
                 ),
               ),
             ],

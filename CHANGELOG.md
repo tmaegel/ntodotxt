@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fix
+
+- Android’s three-button navigation bar could obscure items #128
+- Scrolling to the bottom of the licenses page could trigger an exception
+
 ### Removed
 
 - `go_router` dependency

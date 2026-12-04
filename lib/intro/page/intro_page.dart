@@ -32,55 +32,46 @@ class _IntroPageState extends State<IntroPage> {
         },
         children: pages,
       ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
-      floatingActionButton: Stack(
-        fit: StackFit.expand,
-        children: [
-          Positioned(
-            left: 30,
-            bottom: 20,
-            child: IconButton(
-              tooltip: 'Previous page',
-              icon: const Icon(
-                Icons.navigate_before,
-                size: 40,
+      bottomNavigationBar: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(30, 0, 30, 20),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              IconButton(
+                tooltip: 'Previous page',
+                icon: const Icon(Icons.navigate_before, size: 40),
+                onPressed: _currentPage > 0
+                    ? () {
+                        setState(() {
+                          _currentPage -= 1;
+                        });
+                        _pageController.previousPage(
+                          duration: const Duration(milliseconds: 500),
+                          curve: Curves.ease,
+                        );
+                      }
+                    : null,
               ),
-              onPressed: _currentPage > 0
-                  ? () {
-                      setState(() {
-                        _currentPage -= 1;
-                      });
-                      _pageController.previousPage(
-                        duration: const Duration(milliseconds: 500),
-                        curve: Curves.ease,
-                      );
-                    }
-                  : null,
-            ),
-          ),
-          Positioned(
-            bottom: 20,
-            right: 30,
-            child: IconButton(
-              tooltip: 'Next page',
-              icon: const Icon(
-                Icons.navigate_next,
-                size: 40,
+              IconButton(
+                tooltip: 'Next page',
+                icon: const Icon(Icons.navigate_next, size: 40),
+                onPressed: _currentPage < pages.length - 1
+                    ? () {
+                        setState(() {
+                          _currentPage += 1;
+                        });
+                        _pageController.nextPage(
+                          duration: const Duration(milliseconds: 500),
+                          curve: Curves.ease,
+                        );
+                      }
+                    : null,
               ),
-              onPressed: _currentPage < pages.length - 1
-                  ? () {
-                      setState(() {
-                        _currentPage += 1;
-                      });
-                      _pageController.nextPage(
-                        duration: const Duration(milliseconds: 500),
-                        curve: Curves.ease,
-                      );
-                    }
-                  : null,
-            ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
@@ -149,39 +140,49 @@ class IntroPageLocal extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(32.0),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(
-            'Local',
-            style: Theme.of(context).textTheme.headlineLarge,
-          ),
-          const SizedBox(height: 24),
-          RichText(
-            text: TextSpan(
-              style: Theme.of(context).textTheme.bodyLarge,
-              text: '',
-              children: <TextSpan>[
-                for ((String, TextStyle?) item in content)
-                  TextSpan(text: item.$1, style: item.$2),
-              ],
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: constraints.maxHeight),
+            child: Padding(
+              padding: const EdgeInsets.all(24.0),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    'Local',
+                    style: Theme.of(context).textTheme.headlineLarge,
+                  ),
+                  const SizedBox(height: 24),
+                  RichText(
+                    text: TextSpan(
+                      style: Theme.of(context).textTheme.bodyLarge,
+                      text: '',
+                      children: <TextSpan>[
+                        for ((String, TextStyle?) item in content)
+                          TextSpan(text: item.$1, style: item.$2),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  FilledButton.tonal(
+                    child: const Text('Use local mode'),
+                    onPressed: () async {
+                      Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (BuildContext context) =>
+                              const LocalLoginView(),
+                        ),
+                      );
+                    },
+                  ),
+                ],
+              ),
             ),
           ),
-          const SizedBox(height: 24),
-          FilledButton.tonal(
-            child: const Text('Use local mode'),
-            onPressed: () async {
-              Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (BuildContext context) => const LocalLoginView(),
-                ),
-              );
-            },
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 }
@@ -203,39 +204,49 @@ class IntroPageWebDav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(32.0),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(
-            'WebDAV',
-            style: Theme.of(context).textTheme.headlineLarge,
-          ),
-          const SizedBox(height: 24),
-          RichText(
-            text: TextSpan(
-              style: Theme.of(context).textTheme.bodyLarge,
-              text: '',
-              children: <TextSpan>[
-                for ((String, TextStyle?) item in content)
-                  TextSpan(text: item.$1, style: item.$2),
-              ],
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        return SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: constraints.maxHeight),
+            child: Padding(
+              padding: const EdgeInsets.all(24.0),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    'WebDAV',
+                    style: Theme.of(context).textTheme.headlineLarge,
+                  ),
+                  const SizedBox(height: 24),
+                  RichText(
+                    text: TextSpan(
+                      style: Theme.of(context).textTheme.bodyLarge,
+                      text: '',
+                      children: <TextSpan>[
+                        for ((String, TextStyle?) item in content)
+                          TextSpan(text: item.$1, style: item.$2),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  FilledButton.tonal(
+                    child: const Text('Use webdav mode'),
+                    onPressed: () async {
+                      Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (BuildContext context) =>
+                              const WebDAVLoginView(),
+                        ),
+                      );
+                    },
+                  ),
+                ],
+              ),
             ),
           ),
-          const SizedBox(height: 24),
-          FilledButton.tonal(
-            child: const Text('Use webdav mode'),
-            onPressed: () async {
-              Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (BuildContext context) => const WebDAVLoginView(),
-                ),
-              );
-            },
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 }

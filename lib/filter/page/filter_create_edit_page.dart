@@ -59,32 +59,34 @@ class FilterCreateEditPage extends StatelessWidget {
                     ],
                   ),
                 ),
-                SliverList(
-                  delegate: SliverChildListDelegate(
-                    [
-                      const FilterNameTextField(),
-                      const Divider(),
-                      ListTile(
-                        title: Text(
-                          'General',
-                          style: Theme.of(context).textTheme.titleSmall,
+                SliverSafeArea(
+                  sliver: SliverList(
+                    delegate: SliverChildListDelegate(
+                      [
+                        const FilterNameTextField(),
+                        const Divider(),
+                        ListTile(
+                          title: Text(
+                            'General',
+                            style: Theme.of(context).textTheme.titleSmall,
+                          ),
                         ),
-                      ),
-                      const FilterOrderItem(),
-                      const FilterFilterItem(),
-                      const FilterGroupItem(),
-                      const Divider(),
-                      ListTile(
-                        title: Text(
-                          'Tags',
-                          style: Theme.of(context).textTheme.titleSmall,
+                        const FilterOrderItem(),
+                        const FilterFilterItem(),
+                        const FilterGroupItem(),
+                        const Divider(),
+                        ListTile(
+                          title: Text(
+                            'Tags',
+                            style: Theme.of(context).textTheme.titleSmall,
+                          ),
                         ),
-                      ),
-                      const FilterPrioritiesItem(),
-                      FilterProjectTagsItem(availableTags: projects),
-                      FilterContextTagsItem(availableTags: contexts),
-                      const SizedBox(height: 16),
-                    ],
+                        const FilterPrioritiesItem(),
+                        FilterProjectTagsItem(availableTags: projects),
+                        FilterContextTagsItem(availableTags: contexts),
+                        const SizedBox(height: 16),
+                      ],
+                    ),
                   ),
                 ),
               ],

@@ -39,84 +39,87 @@ class SettingsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SliverList(
-      delegate: SliverChildListDelegate(
-        [
-          ListTile(
-            title: Text(
-              'Filter',
-              style: Theme.of(context).textTheme.titleSmall,
+    return SliverSafeArea(
+      sliver: SliverList(
+        delegate: SliverChildListDelegate(
+          [
+            ListTile(
+              title: Text(
+                'Filter',
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
             ),
-          ),
-          const DefaultListOrderSettingsItem(),
-          const DefaultListFilterSettingsItem(),
-          const DefaultListGroupSettingsItem(),
-          const Divider(),
-          ListTile(
-            title: Text(
-              'Todo',
-              style: Theme.of(context).textTheme.titleSmall,
+            const DefaultListOrderSettingsItem(),
+            const DefaultListFilterSettingsItem(),
+            const DefaultListGroupSettingsItem(),
+            const Divider(),
+            ListTile(
+              title: Text(
+                'Todo',
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
             ),
-          ),
-          const AutoCreationDateEnabledSettingsItem(),
-          const Divider(),
-          ListTile(
-            title: Text(
-              'Interaction',
-              style: Theme.of(context).textTheme.titleSmall,
+            const AutoCreationDateEnabledSettingsItem(),
+            const Divider(),
+            ListTile(
+              title: Text(
+                'Interaction',
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
             ),
-          ),
-          const SwipeLeftActionEnabledSettingsItem(),
-          const SwipeRightActionEnabledSettingsItem(),
-          const Divider(),
-          ListTile(
-            title: Text(
-              'Storage',
-              style: Theme.of(context).textTheme.titleSmall,
+            const SwipeLeftActionEnabledSettingsItem(),
+            const SwipeRightActionEnabledSettingsItem(),
+            const Divider(),
+            ListTile(
+              title: Text(
+                'Storage',
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
             ),
-          ),
-          const TodoFilenameSettingsItem(),
-          const LocalPathSettingsItem(),
-          const RemotePathSettingsItem(),
-          const Divider(),
-          ListTile(
-            title: Text(
-              'App',
-              style: Theme.of(context).textTheme.titleSmall,
+            const TodoFilenameSettingsItem(),
+            const LocalPathSettingsItem(),
+            const RemotePathSettingsItem(),
+            const Divider(),
+            ListTile(
+              title: Text(
+                'App',
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
             ),
-          ),
-          ListTile(
-            title: const Text('Reinitialization'),
-            subtitle: const Text('Reinitialization of the app.'),
-            onTap: () async {
-              final bool confirm = await ConfirmationDialog.dialog(
-                context: context,
-                title: 'Reinitialization',
-                message: 'Do you want to reinitializate the app?',
-                actionLabel: 'Reninitialize',
-                cancelLabel: 'Cancel',
-              );
-              if (context.mounted && confirm) {
-                context.read<DrawerCubit>().reset();
-                await context.read<TodoFileCubit>().resetTodoFileSettings();
-                if (context.mounted) {
-                  await context.read<LoginCubit>().logout();
+            ListTile(
+              title: const Text('Reinitialization'),
+              subtitle: const Text('Reinitialization of the app.'),
+              onTap: () async {
+                final bool confirm = await ConfirmationDialog.dialog(
+                  context: context,
+                  title: 'Reinitialization',
+                  message: 'Do you want to reinitializate the app?',
+                  actionLabel: 'Reninitialize',
+                  cancelLabel: 'Cancel',
+                );
+                if (context.mounted && confirm) {
+                  context.read<DrawerCubit>().reset();
+                  await context.read<TodoFileCubit>().resetTodoFileSettings();
+                  if (context.mounted) {
+                    await context.read<LoginCubit>().logout();
+                  }
                 }
-              }
-            },
-          ),
-          const Divider(),
-          ListTile(
-            title: Text(
-              'Others',
-              style: Theme.of(context).textTheme.titleSmall,
+              },
             ),
-          ),
-          ListTile(
-            title: const Text('About'),
-            onTap: () => Navigator.of(context).pushNamed('/settings/app-info'),
-          ),
-        ],
+            const Divider(),
+            ListTile(
+              title: Text(
+                'Others',
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
+            ),
+            ListTile(
+              title: const Text('About'),
+              onTap: () =>
+                  Navigator.of(context).pushNamed('/settings/app-info'),
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -73,49 +73,51 @@ class TodoCreateEditPage extends StatelessWidget {
                     ],
                   ),
                 ),
-                SliverList(
-                  delegate: SliverChildListDelegate(
-                    [
-                      TodoDescriptionTextField(autofocus: newTodo),
-                      const Divider(),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                        child: ListTile(
-                          title: Text(
-                            'General',
-                            style: Theme.of(context).textTheme.titleSmall,
+                SliverSafeArea(
+                  sliver: SliverList(
+                    delegate: SliverChildListDelegate(
+                      [
+                        TodoDescriptionTextField(autofocus: newTodo),
+                        const Divider(),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                          child: ListTile(
+                            title: Text(
+                              'General',
+                              style: Theme.of(context).textTheme.titleSmall,
+                            ),
                           ),
                         ),
-                      ),
-                      const TodoPriorityItem(),
-                      const Divider(),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                        child: ListTile(
-                          title: Text(
-                            'Dates',
-                            style: Theme.of(context).textTheme.titleSmall,
+                        const TodoPriorityItem(),
+                        const Divider(),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                          child: ListTile(
+                            title: Text(
+                              'Dates',
+                              style: Theme.of(context).textTheme.titleSmall,
+                            ),
                           ),
                         ),
-                      ),
-                      TodoCreationDateItem(newTodo: newTodo),
-                      if (!newTodo) const TodoCompletionDateItem(),
-                      const TodoDueDateItem(),
-                      const Divider(),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                        child: ListTile(
-                          title: Text(
-                            'Tags',
-                            style: Theme.of(context).textTheme.titleSmall,
+                        TodoCreationDateItem(newTodo: newTodo),
+                        if (!newTodo) const TodoCompletionDateItem(),
+                        const TodoDueDateItem(),
+                        const Divider(),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                          child: ListTile(
+                            title: Text(
+                              'Tags',
+                              style: Theme.of(context).textTheme.titleSmall,
+                            ),
                           ),
                         ),
-                      ),
-                      TodoProjectTagsItem(availableTags: projects),
-                      TodoContextTagsItem(availableTags: contexts),
-                      TodoKeyValueTagsItem(availableTags: keyValues),
-                      const SizedBox(height: 16),
-                    ],
+                        TodoProjectTagsItem(availableTags: projects),
+                        TodoContextTagsItem(availableTags: contexts),
+                        TodoKeyValueTagsItem(availableTags: keyValues),
+                        const SizedBox(height: 16),
+                      ],
+                    ),
                   ),
                 ),
               ],

@@ -23,27 +23,30 @@ class LicenseListView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SliverList(
-      delegate: SliverChildBuilderDelegate(
-        (BuildContext context, int index) {
-          Package package = allDependencies[index];
-          return ListTile(
-            title: Text(package.name),
-            subtitle: Text(package.repository ?? (package.homepage ?? '')),
-            onTap: () {
-              Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (BuildContext context) {
-                    return LicenceDetailPage(
-                      title: package.name,
-                      licence: package.license ?? package.description,
-                    );
-                  },
-                ),
-              );
-            },
-          );
-        },
+    return SliverSafeArea(
+      sliver: SliverList(
+        delegate: SliverChildBuilderDelegate(
+          childCount: allDependencies.length,
+          (BuildContext context, int index) {
+            Package package = allDependencies[index];
+            return ListTile(
+              title: Text(package.name),
+              subtitle: Text(package.repository ?? (package.homepage ?? '')),
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (BuildContext context) {
+                      return LicenceDetailPage(
+                        title: package.name,
+                        licence: package.license ?? package.description,
+                      );
+                    },
+                  ),
+                );
+              },
+            );
+          },
+        ),
       ),
     );
   }

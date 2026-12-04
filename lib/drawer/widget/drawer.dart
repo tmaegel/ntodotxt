@@ -27,9 +27,9 @@ class BottomSheetNavigationDrawer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DraggableScrollableSheet(
-      initialChildSize: 0.35,
-      minChildSize: 0.15,
-      maxChildSize: 0.75,
+      initialChildSize: 0.5,
+      minChildSize: 0.25,
+      maxChildSize: 0.95,
       expand: false,
       builder: (BuildContext context, ScrollController scrollController) {
         return BlocBuilder<DrawerCubit, DrawerState>(
@@ -77,46 +77,48 @@ class BottomSheetNavigationDrawer extends StatelessWidget {
 
                 return ScrollConfiguration(
                   behavior: CustomScrollBehavior(),
-                  child: ListView.builder(
-                    controller: scrollController,
-                    itemCount: destinations.length,
-                    itemBuilder: (BuildContext context, int index) {
-                      final DrawerDestination d = destinations[index];
-                      return Column(
-                        children: [
-                          if (index == 0) const SizedBox(height: 14.0),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 16.0,
-                              vertical: 2.0,
-                            ),
-                            child: ListTile(
-                              selected: drawerState.index == index,
-                              leading: drawerState.index == index
-                                  ? d.selectedIcon
-                                  : d.icon,
-                              title: Text(
-                                d.label,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
+                  child: SafeArea(
+                    child: ListView.builder(
+                      controller: scrollController,
+                      itemCount: destinations.length,
+                      itemBuilder: (BuildContext context, int index) {
+                        final DrawerDestination d = destinations[index];
+                        return Column(
+                          children: [
+                            if (index == 0) const SizedBox(height: 14.0),
+                            Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 16.0,
+                                vertical: 2.0,
                               ),
-                              shape: const StadiumBorder(),
-                              onTap: () {
-                                if (drawerState.index == index) {
-                                  Navigator.pop(context);
-                                  return;
-                                }
-                                // Navigate if location will be changed only.
-                                context.read<DrawerCubit>().next(index);
-                                Navigator.pop<DrawerDestination>(context, d);
-                              },
+                              child: ListTile(
+                                selected: drawerState.index == index,
+                                leading: drawerState.index == index
+                                    ? d.selectedIcon
+                                    : d.icon,
+                                title: Text(
+                                  d.label,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                                shape: const StadiumBorder(),
+                                onTap: () {
+                                  if (drawerState.index == index) {
+                                    Navigator.pop(context);
+                                    return;
+                                  }
+                                  // Navigate if location will be changed only.
+                                  context.read<DrawerCubit>().next(index);
+                                  Navigator.pop<DrawerDestination>(context, d);
+                                },
+                              ),
                             ),
-                          ),
-                          if (index == destinations.length - 2 || index == 1)
-                            const Divider(),
-                        ],
-                      );
-                    },
+                            if (index == destinations.length - 2 || index == 1)
+                              const Divider(),
+                          ],
+                        );
+                      },
+                    ),
                   ),
                 );
               },
