@@ -19,7 +19,7 @@ class MainSliverAppBar extends StatelessWidget {
     // final bool narrowView =
     //     MediaQuery.of(context).size.width < maxScreenWidthCompact;
     return SliverAppBar.large(
-      centerTitle: true,
+      centerTitle: false,
       title: Text(title, style: Theme.of(context).textTheme.headlineMedium),
       flexibleSpace: subtitle != null
           ? FlexibleSpaceBar(
