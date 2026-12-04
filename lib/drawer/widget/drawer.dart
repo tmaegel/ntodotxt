@@ -46,15 +46,6 @@ class BottomSheetNavigationDrawer extends StatelessWidget {
                           '/todo',
                         ),
                   ),
-                  DrawerDestination(
-                    label: 'Filters',
-                    icon: const Icon(Icons.filter_list_outlined),
-                    selectedIcon: const Icon(Icons.filter_list),
-                    onTap: (BuildContext context) =>
-                        Navigator.of(context).pushReplacementNamed(
-                          '/filter',
-                        ),
-                  ),
                   for (Filter filter in filterListState.filterList)
                     DrawerDestination(
                       label: 'Filter: ${filter.name}',
@@ -66,6 +57,15 @@ class BottomSheetNavigationDrawer extends StatelessWidget {
                             arguments: filter,
                           ),
                     ),
+                  DrawerDestination(
+                    label: 'Filters',
+                    icon: const Icon(Icons.filter_list_outlined),
+                    selectedIcon: const Icon(Icons.filter_list),
+                    onTap: (BuildContext context) =>
+                        Navigator.of(context).pushReplacementNamed(
+                          '/filter',
+                        ),
+                  ),
                   DrawerDestination(
                     label: 'Settings',
                     icon: const Icon(Icons.settings_outlined),
@@ -113,7 +113,7 @@ class BottomSheetNavigationDrawer extends StatelessWidget {
                                 },
                               ),
                             ),
-                            if (index == destinations.length - 2 || index == 1)
+                            if (index == destinations.length - 3)
                               const Divider(),
                           ],
                         );

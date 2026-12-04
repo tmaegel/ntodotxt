@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Cancel button for dialogs #123
 
+### Changed
+
+- Move "Filters" menu item in drawer #122
+
 ### Fix
 
 - Android’s three-button navigation bar could obscure items #128

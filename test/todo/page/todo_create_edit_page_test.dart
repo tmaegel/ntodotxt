@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ntodotxt/common/widget/buttons.dart';
 import 'package:ntodotxt/common/widget/chip.dart';
 import 'package:ntodotxt/common/widget/contexts_dialog.dart';
 import 'package:ntodotxt/common/widget/key_values_dialog.dart';
@@ -1014,40 +1015,64 @@ void main() {
         );
       });
       testWidgets('TodoPriorityItem', (tester) async {
+        final item = find.byType(TodoPriorityItem);
+        final dialog = find.byType(TodoPriorityTagDialog);
+        final closeButton = find.descendant(
+          of: dialog,
+          matching: find.byType(CloseIconButton),
+        );
+
         await tester.pumpWidget(const MaterialAppWrapper());
         await tester.pumpAndSettle();
         await tester.dragUntilVisible(
-          find.byType(TodoPriorityItem),
+          item,
           find.byType(CustomScrollView),
           const Offset(0, -100),
         );
 
-        await tester.tap(find.byType(TodoPriorityItem));
+        await tester.tap(item);
         await tester.pumpAndSettle();
 
-        await tester.ensureVisible(find.byType(TodoPriorityTagDialog));
+        await tester.ensureVisible(dialog);
         await tester.pumpAndSettle();
         await tester.tap(
           find.descendant(
-            of: find.byType(TodoPriorityTagDialog),
+            of: dialog,
             matching: find.text('A'),
           ),
         );
-        await tester.drag(
-          find.byType(DraggableScrollableSheet),
-          const Offset(0, 500),
-        ); // Dismiss dialog.
+        await tester.pumpAndSettle();
+
+        await tester.ensureVisible(closeButton);
+        await tester.pumpAndSettle();
+        await tester.tap(closeButton);
+        await tester.pumpAndSettle();
+
+        expect(dialog, findsNothing);
+
+        await tester.dragUntilVisible(
+          item,
+          find.byType(CustomScrollView),
+          const Offset(0, -100),
+        );
         await tester.pumpAndSettle();
 
         expect(
           find.descendant(
-            of: find.byType(TodoPriorityItem),
+            of: item,
             matching: find.text('A'),
           ),
           findsOneWidget,
         );
       });
       testWidgets('TodoProjectTagsItem by tap chip', (tester) async {
+        final item = find.byType(TodoProjectTagsItem);
+        final dialog = find.byType(TodoProjectTagDialog);
+        final closeButton = find.descendant(
+          of: dialog,
+          matching: find.byType(CloseIconButton),
+        );
+
         await tester.pumpWidget(
           const MaterialAppWrapper(
             projects: {'project1', 'project2'},
@@ -1055,31 +1080,41 @@ void main() {
         );
         await tester.pumpAndSettle();
         await tester.dragUntilVisible(
-          find.byType(TodoProjectTagsItem),
+          item,
           find.byType(CustomScrollView),
           const Offset(0, -100),
         );
 
-        await tester.tap(find.byType(TodoProjectTagsItem));
+        await tester.tap(item);
         await tester.pumpAndSettle();
 
-        await tester.ensureVisible(find.byType(TodoProjectTagDialog));
+        await tester.ensureVisible(dialog);
         await tester.pumpAndSettle();
         await tester.tap(
           find.descendant(
-            of: find.byType(TodoProjectTagDialog),
+            of: dialog,
             matching: find.text('project1'),
           ),
         );
-        await tester.drag(
-          find.byType(DraggableScrollableSheet),
-          const Offset(0, 500),
-        ); // Dismiss dialog.
+        await tester.pumpAndSettle();
+
+        await tester.ensureVisible(closeButton);
+        await tester.pumpAndSettle();
+        await tester.tap(closeButton);
+        await tester.pumpAndSettle();
+
+        expect(dialog, findsNothing);
+
+        await tester.dragUntilVisible(
+          item,
+          find.byType(CustomScrollView),
+          const Offset(0, -100),
+        );
         await tester.pumpAndSettle();
 
         expect(
           find.descendant(
-            of: find.byType(TodoProjectTagsItem),
+            of: item,
             matching: find.byWidgetPredicate(
               (Widget widget) =>
                   widget is BasicChip && widget.label == 'project1',
@@ -1089,6 +1124,13 @@ void main() {
         );
       });
       testWidgets('TodoProjectTagsItem by enter in textfield', (tester) async {
+        final item = find.byType(TodoProjectTagsItem);
+        final dialog = find.byType(TodoProjectTagDialog);
+        final closeButton = find.descendant(
+          of: dialog,
+          matching: find.byType(CloseIconButton),
+        );
+
         await tester.pumpWidget(
           const MaterialAppWrapper(
             projects: {'project1', 'project2'},
@@ -1096,39 +1138,48 @@ void main() {
         );
         await tester.pumpAndSettle();
         await tester.dragUntilVisible(
-          find.byType(TodoProjectTagsItem),
+          item,
           find.byType(CustomScrollView),
           const Offset(0, -100),
         );
 
-        await tester.tap(find.byType(TodoProjectTagsItem));
+        await tester.tap(item);
         await tester.pumpAndSettle();
 
-        await tester.ensureVisible(find.byType(TodoProjectTagDialog));
+        await tester.ensureVisible(dialog);
         await tester.pumpAndSettle();
         await tester.enterText(
           find.descendant(
-            of: find.byType(TodoProjectTagDialog),
+            of: dialog,
             matching: find.byType(TextFormField),
           ),
           'project3',
         );
         await tester.tap(
           find.descendant(
-            of: find.byType(TodoProjectTagDialog),
+            of: dialog,
             matching: find.text('Add'),
           ),
         );
         await tester.pumpAndSettle();
-        await tester.drag(
-          find.byType(DraggableScrollableSheet),
-          const Offset(0, 500),
-        ); // Dismiss dialog.
+
+        await tester.ensureVisible(closeButton);
+        await tester.pumpAndSettle();
+        await tester.tap(closeButton);
+        await tester.pumpAndSettle();
+
+        expect(dialog, findsNothing);
+
+        await tester.dragUntilVisible(
+          item,
+          find.byType(CustomScrollView),
+          const Offset(0, -100),
+        );
         await tester.pumpAndSettle();
 
         expect(
           find.descendant(
-            of: find.byType(TodoProjectTagsItem),
+            of: item,
             matching: find.byWidgetPredicate(
               (Widget widget) =>
                   widget is BasicChip && widget.label == 'project3',
@@ -1138,6 +1189,13 @@ void main() {
         );
       });
       testWidgets('TodoContextTagsItem by tap chip', (tester) async {
+        final item = find.byType(TodoContextTagsItem);
+        final dialog = find.byType(TodoContextTagDialog);
+        final closeButton = find.descendant(
+          of: dialog,
+          matching: find.byType(CloseIconButton),
+        );
+
         await tester.pumpWidget(
           const MaterialAppWrapper(
             contexts: {'context1', 'context2'},
@@ -1145,31 +1203,41 @@ void main() {
         );
         await tester.pumpAndSettle();
         await tester.dragUntilVisible(
-          find.byType(TodoContextTagsItem),
+          item,
           find.byType(CustomScrollView),
           const Offset(0, -100),
         );
 
-        await tester.tap(find.byType(TodoContextTagsItem));
+        await tester.tap(item);
         await tester.pumpAndSettle();
 
-        await tester.ensureVisible(find.byType(TodoContextTagDialog));
+        await tester.ensureVisible(dialog);
         await tester.pumpAndSettle();
         await tester.tap(
           find.descendant(
-            of: find.byType(TodoContextTagDialog),
+            of: dialog,
             matching: find.text('context1'),
           ),
         );
-        await tester.drag(
-          find.byType(DraggableScrollableSheet),
-          const Offset(0, 500),
-        ); // Dismiss dialog.
+        await tester.pumpAndSettle();
+
+        await tester.ensureVisible(closeButton);
+        await tester.pumpAndSettle();
+        await tester.tap(closeButton);
+        await tester.pumpAndSettle();
+
+        expect(dialog, findsNothing);
+
+        await tester.dragUntilVisible(
+          item,
+          find.byType(CustomScrollView),
+          const Offset(0, -100),
+        );
         await tester.pumpAndSettle();
 
         expect(
           find.descendant(
-            of: find.byType(TodoContextTagsItem),
+            of: item,
             matching: find.byWidgetPredicate(
               (Widget widget) =>
                   widget is BasicChip && widget.label == 'context1',
@@ -1179,6 +1247,13 @@ void main() {
         );
       });
       testWidgets('TodoContextTagsItem by enter in textfield', (tester) async {
+        final item = find.byType(TodoContextTagsItem);
+        final dialog = find.byType(TodoContextTagDialog);
+        final closeButton = find.descendant(
+          of: dialog,
+          matching: find.byType(CloseIconButton),
+        );
+
         await tester.pumpWidget(
           const MaterialAppWrapper(
             contexts: {'context1', 'context2'},
@@ -1186,39 +1261,48 @@ void main() {
         );
         await tester.pumpAndSettle();
         await tester.dragUntilVisible(
-          find.byType(TodoContextTagsItem),
+          item,
           find.byType(CustomScrollView),
           const Offset(0, -100),
         );
 
-        await tester.tap(find.byType(TodoContextTagsItem));
+        await tester.tap(item);
         await tester.pumpAndSettle();
 
-        await tester.ensureVisible(find.byType(TodoContextTagDialog));
+        await tester.ensureVisible(dialog);
         await tester.pumpAndSettle();
         await tester.enterText(
           find.descendant(
-            of: find.byType(TodoContextTagDialog),
+            of: dialog,
             matching: find.byType(TextFormField),
           ),
           'context3',
         );
         await tester.tap(
           find.descendant(
-            of: find.byType(TodoContextTagDialog),
+            of: dialog,
             matching: find.text('Add'),
           ),
         );
         await tester.pumpAndSettle();
-        await tester.drag(
-          find.byType(DraggableScrollableSheet),
-          const Offset(0, 500),
-        ); // Dismiss dialog.
+
+        await tester.ensureVisible(closeButton);
+        await tester.pumpAndSettle();
+        await tester.tap(closeButton);
+        await tester.pumpAndSettle();
+
+        expect(dialog, findsNothing);
+
+        await tester.dragUntilVisible(
+          item,
+          find.byType(CustomScrollView),
+          const Offset(0, -100),
+        );
         await tester.pumpAndSettle();
 
         expect(
           find.descendant(
-            of: find.byType(TodoContextTagsItem),
+            of: item,
             matching: find.byWidgetPredicate(
               (Widget widget) =>
                   widget is BasicChip && widget.label == 'context3',
@@ -1228,6 +1312,13 @@ void main() {
         );
       });
       testWidgets('TodoKeyValueTagsItem by tap chip', (tester) async {
+        final item = find.byType(TodoKeyValueTagsItem);
+        final dialog = find.byType(TodoKeyValueTagDialog);
+        final closeButton = find.descendant(
+          of: dialog,
+          matching: find.byType(CloseIconButton),
+        );
+
         await tester.pumpWidget(
           const MaterialAppWrapper(
             keyValues: {'key1:val1', 'key2:val2'},
@@ -1235,31 +1326,41 @@ void main() {
         );
         await tester.pumpAndSettle();
         await tester.dragUntilVisible(
-          find.byType(TodoKeyValueTagsItem),
+          item,
           find.byType(CustomScrollView),
           const Offset(0, -200),
         );
 
-        await tester.tap(find.byType(TodoKeyValueTagsItem));
+        await tester.tap(item);
         await tester.pumpAndSettle();
 
-        await tester.ensureVisible(find.byType(TodoKeyValueTagDialog));
+        await tester.ensureVisible(dialog);
         await tester.pumpAndSettle();
         await tester.tap(
           find.descendant(
-            of: find.byType(TodoKeyValueTagDialog),
+            of: dialog,
             matching: find.text('key1:val1'),
           ),
         );
-        await tester.drag(
-          find.byType(DraggableScrollableSheet),
-          const Offset(0, 500),
-        ); // Dismiss dialog.
+        await tester.pumpAndSettle();
+
+        await tester.ensureVisible(closeButton);
+        await tester.pumpAndSettle();
+        await tester.tap(closeButton);
+        await tester.pumpAndSettle();
+
+        expect(dialog, findsNothing);
+
+        await tester.dragUntilVisible(
+          item,
+          find.byType(CustomScrollView),
+          const Offset(0, -100),
+        );
         await tester.pumpAndSettle();
 
         expect(
           find.descendant(
-            of: find.byType(TodoKeyValueTagsItem),
+            of: item,
             matching: find.byWidgetPredicate(
               (Widget widget) =>
                   widget is BasicChip && widget.label == 'key1:val1',
@@ -1269,6 +1370,13 @@ void main() {
         );
       });
       testWidgets('TodoKeyValueTagsItem by enter in textfield', (tester) async {
+        final item = find.byType(TodoKeyValueTagsItem);
+        final dialog = find.byType(TodoKeyValueTagDialog);
+        final closeButton = find.descendant(
+          of: dialog,
+          matching: find.byType(CloseIconButton),
+        );
+
         await tester.pumpWidget(
           const MaterialAppWrapper(
             keyValues: {'key1:val1', 'key2:val2'},
@@ -1276,39 +1384,48 @@ void main() {
         );
         await tester.pumpAndSettle();
         await tester.dragUntilVisible(
-          find.byType(TodoKeyValueTagsItem),
+          item,
           find.byType(CustomScrollView),
           const Offset(0, -200),
         );
 
-        await tester.tap(find.byType(TodoKeyValueTagsItem));
+        await tester.tap(item);
         await tester.pumpAndSettle();
 
-        await tester.ensureVisible(find.byType(TodoKeyValueTagDialog));
+        await tester.ensureVisible(dialog);
         await tester.pumpAndSettle();
         await tester.enterText(
           find.descendant(
-            of: find.byType(TodoKeyValueTagDialog),
+            of: dialog,
             matching: find.byType(TextFormField),
           ),
           'key3:val3',
         );
         await tester.tap(
           find.descendant(
-            of: find.byType(TodoKeyValueTagDialog),
+            of: dialog,
             matching: find.text('Add'),
           ),
         );
         await tester.pumpAndSettle();
-        await tester.drag(
-          find.byType(DraggableScrollableSheet),
-          const Offset(0, 500),
-        ); // Dismiss dialog.
+
+        await tester.ensureVisible(closeButton);
+        await tester.pumpAndSettle();
+        await tester.tap(closeButton);
+        await tester.pumpAndSettle();
+
+        expect(dialog, findsNothing);
+
+        await tester.dragUntilVisible(
+          item,
+          find.byType(CustomScrollView),
+          const Offset(0, -100),
+        );
         await tester.pumpAndSettle();
 
         expect(
           find.descendant(
-            of: find.byType(TodoKeyValueTagsItem),
+            of: item,
             matching: find.byWidgetPredicate(
               (Widget widget) =>
                   widget is BasicChip && widget.label == 'key3:val3',
