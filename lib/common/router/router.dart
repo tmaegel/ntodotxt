@@ -2,7 +2,6 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:ntodotxt/adaptive_layout/widget/adaptive_layout.dart';
 import 'package:ntodotxt/app_info/page/app_details_page.dart';
 import 'package:ntodotxt/filter/model/filter_model.dart';
@@ -16,133 +15,125 @@ import 'package:ntodotxt/todo/page/todo_list_page.dart';
 import 'package:ntodotxt/todo/page/todo_search_page.dart';
 import 'package:ntodotxt/todo/state/todo_list_bloc.dart';
 
-class AppRouter {
-  final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>(
-    debugLabel: 'root',
-  );
-  final GlobalKey<NavigatorState> _shellNavigatorKey =
-      GlobalKey<NavigatorState>(debugLabel: 'shell');
+class ShellNavigator extends StatefulWidget {
+  final String initialRoute;
 
-  AppRouter();
+  const ShellNavigator({super.key, this.initialRoute = '/todo'});
 
-  late final GoRouter config = GoRouter(
-    navigatorKey: _rootNavigatorKey,
-    initialLocation: '/todo',
-    debugLogDiagnostics: false,
-    routes: <RouteBase>[
-      ShellRoute(
-        navigatorKey: _shellNavigatorKey,
-        builder: (context, state, child) {
-          return AdaptiveLayout(child: child);
+  @override
+  State<ShellNavigator> createState() => _ShellNavigatorState();
+}
+
+class _ShellNavigatorState extends State<ShellNavigator> {
+  final _navigatorKey = GlobalKey<NavigatorState>();
+
+  @override
+  Widget build(BuildContext context) {
+    final Map<
+      String,
+      Widget Function(BuildContext context, RouteSettings settings)
+    >
+    routes = {
+      /**
+       * Todo routes
+      **/
+      '/todo': (context, settings) {
+        final Filter? filter = settings.arguments as Filter?;
+        return TodoListPage(
+          filter: filter,
+          key: ValueKey(filter?.id ?? 'default'),
+        );
+      },
+      '/todo/create': (context, settings) {
+        final Todo todo = settings.arguments as Todo;
+        return TodoCreateEditPage(
+          initTodo: todo,
+          newTodo: true,
+          projects: context.read<TodoListBloc>().state.projects,
+          contexts: context.read<TodoListBloc>().state.contexts,
+          keyValues: context.read<TodoListBloc>().state.keyValues,
+        );
+      },
+      '/todo/edit': (context, settings) {
+        final Todo todo = settings.arguments as Todo;
+        return TodoCreateEditPage(
+          initTodo: todo,
+          newTodo: false,
+          projects: context.read<TodoListBloc>().state.projects,
+          contexts: context.read<TodoListBloc>().state.contexts,
+          keyValues: context.read<TodoListBloc>().state.keyValues,
+        );
+      },
+      '/todo/search': (context, settings) {
+        final Filter? filter = settings.arguments as Filter?;
+        return TodoSearchPage(filter: filter);
+      },
+      /**
+       * Filter routes
+      **/
+      '/filter': (context, settings) => const FilterListPage(),
+      '/filter/create': (context, settings) {
+        return FilterCreateEditPage(
+          projects: context.read<TodoListBloc>().state.projects,
+          contexts: context.read<TodoListBloc>().state.contexts,
+        );
+      },
+      '/filter/edit': (context, settings) {
+        final Filter filter = settings.arguments as Filter;
+        return FilterCreateEditPage(
+          initFilter: filter,
+          projects: context.read<TodoListBloc>().state.projects,
+          contexts: context.read<TodoListBloc>().state.contexts,
+        );
+      },
+      /**
+       * Settings routes
+      **/
+      '/settings': (context, settings) => const SettingsPage(),
+      '/settings/app-info': (context, settings) => const AppInfoPage(),
+      '/settings/app-info/licenses': (context, settings) =>
+          const LicenceListPage(),
+    };
+
+    return AdaptiveLayout(
+      child: NavigatorPopHandler<Object?>(
+        onPopWithResult: (result) {
+          _navigatorKey.currentState?.maybePop(result);
         },
-        routes: [
-          GoRoute(
-            path: '/settings',
-            name: 'settings',
-            builder: (BuildContext context, GoRouterState state) {
-              return const SettingsPage();
-            },
-            routes: <RouteBase>[
-              GoRoute(
-                path: 'settings/app-info',
-                name: 'app-info',
-                builder: (BuildContext context, GoRouterState state) {
-                  return const AppInfoPage();
-                },
-                routes: <RouteBase>[
-                  GoRoute(
-                    path: 'settings/app-info/licenses',
-                    name: 'licenses',
-                    builder: (BuildContext context, GoRouterState state) {
-                      return const LicenceListPage();
-                    },
-                  ),
-                ],
+        child: Navigator(
+          key: _navigatorKey,
+          initialRoute: widget.initialRoute,
+          onGenerateInitialRoutes: (navigator, initialRoute) {
+            final builder = routes[initialRoute];
+
+            if (builder == null) {
+              throw FlutterError('Unknown initial route: $initialRoute');
+            }
+
+            return [
+              MaterialPageRoute(
+                builder: (context) => builder(
+                  context,
+                  RouteSettings(name: initialRoute),
+                ),
+                settings: RouteSettings(name: initialRoute),
               ),
-            ],
-          ),
-          GoRoute(
-            path: '/todo',
-            name: 'todo-list',
-            builder: (BuildContext context, GoRouterState state) {
-              Filter? filter = state.extra as Filter?;
-              return TodoListPage(
-                filter: filter,
-                key: ValueKey(filter?.id ?? 'default'),
-              );
-            },
-            routes: <RouteBase>[
-              GoRoute(
-                path: 'todo/create',
-                name: 'todo-create',
-                builder: (BuildContext context, GoRouterState state) {
-                  Todo todo = state.extra as Todo;
-                  return TodoCreateEditPage(
-                    initTodo: todo,
-                    newTodo: true,
-                    projects: context.read<TodoListBloc>().state.projects,
-                    contexts: context.read<TodoListBloc>().state.contexts,
-                    keyValues: context.read<TodoListBloc>().state.keyValues,
-                  );
-                },
-              ),
-              GoRoute(
-                path: 'todo/edit',
-                name: 'todo-edit',
-                builder: (BuildContext context, GoRouterState state) {
-                  Todo todo = state.extra as Todo;
-                  return TodoCreateEditPage(
-                    initTodo: todo,
-                    newTodo: false,
-                    projects: context.read<TodoListBloc>().state.projects,
-                    contexts: context.read<TodoListBloc>().state.contexts,
-                    keyValues: context.read<TodoListBloc>().state.keyValues,
-                  );
-                },
-              ),
-              GoRoute(
-                path: 'todo/search',
-                name: 'todo-search',
-                builder: (BuildContext context, GoRouterState state) {
-                  Filter? filter = state.extra as Filter?;
-                  return TodoSearchPage(filter: filter);
-                },
-              ),
-            ],
-          ),
-          GoRoute(
-            path: '/filter',
-            name: 'filter-list',
-            builder: (BuildContext context, GoRouterState state) {
-              return const FilterListPage();
-            },
-            routes: <RouteBase>[
-              GoRoute(
-                path: 'filter/create',
-                name: 'filter-create',
-                builder: (BuildContext context, GoRouterState state) {
-                  return FilterCreateEditPage(
-                    projects: context.read<TodoListBloc>().state.projects,
-                    contexts: context.read<TodoListBloc>().state.contexts,
-                  );
-                },
-              ),
-              GoRoute(
-                path: 'filter/edit',
-                name: 'filter-edit',
-                builder: (BuildContext context, GoRouterState state) {
-                  Filter filter = state.extra as Filter;
-                  return FilterCreateEditPage(
-                    initFilter: filter,
-                    projects: context.read<TodoListBloc>().state.projects,
-                    contexts: context.read<TodoListBloc>().state.contexts,
-                  );
-                },
-              ),
-            ],
-          ),
-        ],
+            ];
+          },
+          onGenerateRoute: (settings) {
+            final builder = routes[settings.name];
+
+            if (builder == null) {
+              throw FlutterError('Unknown route: ${settings.name}');
+            }
+
+            return MaterialPageRoute(
+              builder: (context) => builder(context, settings),
+              settings: settings,
+            );
+          },
+        ),
       ),
-    ],
-  );
+    );
+  }
 }

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
-import 'package:ntodotxt/common/misc.dart' show PopScopeDrawer, SnackBarHandler;
+import 'package:ntodotxt/common/misc.dart' show SnackBarHandler;
 import 'package:ntodotxt/common/widget/app_bar.dart';
 import 'package:ntodotxt/common/widget/chip.dart';
 import 'package:ntodotxt/common/widget/confirm_dialog.dart';
@@ -59,94 +58,90 @@ class _TodoListPageState extends ScollToTopViewState<TodoListPage> {
           buildWhen: (FilterState previousState, FilterState filterState) =>
               previousState.filter.name != filterState.filter.name,
           builder: (BuildContext context, FilterState filterState) {
-            return PopScopeDrawer(
-              child: Scaffold(
-                body: RefreshIndicator(
-                  onRefresh: () async {
-                    context.read<TodoListBloc>().add(
-                      const TodoListSynchronizationRequested(),
-                    );
-                  },
-                  child: LoadingIndicatorWrapper(
-                    loading: todoListState is TodoListLoading,
-                    child: CustomScrollView(
-                      key: const PageStorageKey<String>('todo-list'),
-                      controller: scrollController,
-                      slivers: [
-                        MainSliverAppBar(
-                          title: 'Todos',
-                          subtitle: filterState.filter.name.isEmpty
-                              ? 'No filter'
-                              : filterState.filter.name,
-                          toolbar: Row(
-                            children: [
-                              const TodoListDeleteFilter(),
-                              const TodoListSaveFilter(),
-                              IconButton(
-                                tooltip: 'Filter',
-                                icon: const Icon(Icons.filter_alt_outlined),
-                                onPressed: () async =>
-                                    await FilterDialog.dialog(
-                                      context: context,
-                                      projects: context
-                                          .read<TodoListBloc>()
-                                          .state
-                                          .projects,
-                                      contexts: context
-                                          .read<TodoListBloc>()
-                                          .state
-                                          .contexts,
-                                    ),
+            return Scaffold(
+              body: RefreshIndicator(
+                onRefresh: () async {
+                  context.read<TodoListBloc>().add(
+                    const TodoListSynchronizationRequested(),
+                  );
+                },
+                child: LoadingIndicatorWrapper(
+                  loading: todoListState is TodoListLoading,
+                  child: CustomScrollView(
+                    key: const PageStorageKey<String>('todo-list'),
+                    controller: scrollController,
+                    slivers: [
+                      MainSliverAppBar(
+                        title: 'Todos',
+                        subtitle: filterState.filter.name.isEmpty
+                            ? 'No filter'
+                            : filterState.filter.name,
+                        toolbar: Row(
+                          children: [
+                            const TodoListDeleteFilter(),
+                            const TodoListSaveFilter(),
+                            IconButton(
+                              tooltip: 'Filter',
+                              icon: const Icon(Icons.filter_alt_outlined),
+                              onPressed: () async => await FilterDialog.dialog(
+                                context: context,
+                                projects: context
+                                    .read<TodoListBloc>()
+                                    .state
+                                    .projects,
+                                contexts: context
+                                    .read<TodoListBloc>()
+                                    .state
+                                    .contexts,
                               ),
-                              IconButton(
-                                tooltip: 'Search',
-                                icon: const Icon(Icons.search),
-                                onPressed: () => context.pushNamed(
-                                  'todo-search',
-                                  extra: filterState.filter,
-                                ),
-                              ),
-                            ],
-                          ),
+                            ),
+                            IconButton(
+                              tooltip: 'Search',
+                              icon: const Icon(Icons.search),
+                              onPressed: () => Navigator.of(
+                                context,
+                              ).pushNamed('/todo/search'),
+                            ),
+                          ],
                         ),
-                        TodoList(),
-                      ],
-                    ),
+                      ),
+                      TodoList(),
+                    ],
                   ),
                 ),
-                drawer: Container(),
-                floatingActionButton: scrolledDown
-                    ? FloatingActionButton.small(
-                        tooltip: 'Go to top',
-                        foregroundColor: Theme.of(
-                          context,
-                        ).colorScheme.onSecondaryContainer,
-                        backgroundColor: Theme.of(
-                          context,
-                        ).colorScheme.secondaryContainer,
-                        child: const Icon(Icons.keyboard_arrow_up),
-                        onPressed: () => scrollToTop(),
-                      )
-                    : FloatingActionButton(
-                        tooltip: 'Add todo',
-                        child: const Icon(Icons.add),
-                        onPressed: () {
-                          String initDescription = '';
-                          if (filterState.filter.projects.isNotEmpty) {
-                            initDescription =
-                                '+${filterState.filter.projects.join(' +')}';
-                          }
-                          if (filterState.filter.contexts.isNotEmpty) {
-                            initDescription =
-                                '$initDescription @${filterState.filter.contexts.join(' @')}';
-                          }
-                          context.pushNamed(
-                            'todo-create',
-                            extra: Todo.fromString(value: initDescription),
-                          );
-                        },
-                      ),
               ),
+              drawer: Container(),
+              floatingActionButton: scrolledDown
+                  ? FloatingActionButton.small(
+                      tooltip: 'Go to top',
+                      foregroundColor: Theme.of(
+                        context,
+                      ).colorScheme.onSecondaryContainer,
+                      backgroundColor: Theme.of(
+                        context,
+                      ).colorScheme.secondaryContainer,
+                      child: const Icon(Icons.keyboard_arrow_up),
+                      onPressed: () => scrollToTop(),
+                    )
+                  : FloatingActionButton(
+                      tooltip: 'Add todo',
+                      child: const Icon(Icons.add),
+                      onPressed: () {
+                        String initDescription = '';
+                        if (filterState.filter.projects.isNotEmpty) {
+                          initDescription =
+                              '+${filterState.filter.projects.join(' +')}';
+                        }
+                        if (filterState.filter.contexts.isNotEmpty) {
+                          initDescription =
+                              '$initDescription @${filterState.filter.contexts.join(' @')}';
+                        }
+                        Navigator.of(context).pushNamed(
+                          '/todo/create',
+                          arguments: Todo.fromString(value: initDescription),
+                        );
+                      },
+                    ),
             );
           },
         );
@@ -334,7 +329,10 @@ class TodoListTile extends StatelessWidget {
               padding: const EdgeInsets.only(top: 2.0),
               child: _buildSubtitle(),
             ),
-            onTap: () => context.pushNamed('todo-edit', extra: todo),
+            onTap: () => Navigator.of(context).pushNamed(
+              '/todo/edit',
+              arguments: todo,
+            ),
           ),
         );
       },
@@ -433,7 +431,7 @@ class TodoListDeleteFilter extends StatelessWidget {
                     await context.read<FilterCubit>().delete(state.filter);
                     if (context.mounted) {
                       SnackBarHandler.info(context, 'Filter deleted');
-                      context.pop();
+                      Navigator.of(context).pop();
                       context.read<DrawerCubit>().back();
                     }
                   }

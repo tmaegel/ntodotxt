@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:ntodotxt/common/misc.dart' show PopScopeDrawer;
 import 'package:ntodotxt/common/widget/app_bar.dart';
 import 'package:ntodotxt/common/widget/confirm_dialog.dart';
@@ -115,7 +114,7 @@ class SettingsView extends StatelessWidget {
           ),
           ListTile(
             title: const Text('About'),
-            onTap: () => context.pushNamed('app-info'),
+            onTap: () => Navigator.of(context).pushNamed('/settings/app-info'),
           ),
         ],
       ),

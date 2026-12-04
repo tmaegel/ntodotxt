@@ -31,7 +31,7 @@ class TodoDatePicker {
     }
 
     return await showDatePicker(
-      useRootNavigator: false,
+      useRootNavigator: true,
       context: context,
       firstDate: firstDate,
       initialDate: initial,

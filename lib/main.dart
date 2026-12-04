@@ -380,22 +380,17 @@ class CoreApp extends StatelessWidget {
           child: BlocProvider.value(
             value: todoListBloc,
             child: TodoListRefreshOnResume(
-              child: MaterialApp.router(
+              child: MaterialApp(
                 title: 'ntodotxt',
                 debugShowCheckedModeBanner: false,
                 theme: lightTheme,
                 darkTheme: darkTheme,
                 themeMode: themeMode,
-                localizationsDelegates: [
-                  GlobalMaterialLocalizations.delegate,
-                  GlobalWidgetsLocalizations.delegate,
-                  GlobalCupertinoLocalizations.delegate,
-                ],
                 supportedLocales: [
                   Locale('en'),
                   Locale('de'),
                 ],
-                routerConfig: AppRouter().config,
+                home: const ShellNavigator(),
               ),
             ),
           ),

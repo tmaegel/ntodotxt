@@ -25,6 +25,7 @@ class TodoKeyValueTagDialog extends TagDialog {
   }) async {
     await showModalBottomSheet<void>(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true,
       builder: (BuildContext context) => TodoKeyValueTagDialog(
         cubit: cubit,

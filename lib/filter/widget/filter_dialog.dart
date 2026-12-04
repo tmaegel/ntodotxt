@@ -27,6 +27,7 @@ class FilterDialog extends StatelessWidget {
     final FilterCubit filterCubit = context.read<FilterCubit>();
     await showModalBottomSheet<void>(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true,
       builder: (BuildContext context) => BlocProvider<FilterCubit>.value(
         value: filterCubit,

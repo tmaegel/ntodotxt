@@ -19,7 +19,7 @@ class FilterStateOrderDialog extends StatelessWidget {
     required FilterCubit cubit,
   }) async {
     return await showDialog<Future<void>>(
-      useRootNavigator: false,
+      useRootNavigator: true,
       context: context,
       builder: (BuildContext context) => FilterStateOrderDialog(cubit: cubit),
     );
@@ -73,7 +73,7 @@ class DefaultFilterStateOrderDialog extends StatelessWidget {
     required FilterCubit cubit,
   }) async {
     return await showDialog<Future<void>>(
-      useRootNavigator: false,
+      useRootNavigator: true,
       context: context,
       builder: (BuildContext context) =>
           DefaultFilterStateOrderDialog(cubit: cubit),

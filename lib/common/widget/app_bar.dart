@@ -59,12 +59,16 @@ class MainSliverAppBar extends StatelessWidget {
                   tooltip: 'Open drawer',
                   icon: const Icon(Icons.menu),
                   onPressed: () async {
-                    await showModalBottomSheet(
-                      context: context,
-                      isScrollControlled: true,
-                      builder: (BuildContext context) =>
-                          const BottomSheetNavigationDrawer(),
-                    );
+                    final destination =
+                        await showModalBottomSheet<DrawerDestination>(
+                          context: context,
+                          useRootNavigator: true,
+                          isScrollControlled: true,
+                          builder: (_) => const BottomSheetNavigationDrawer(),
+                        );
+
+                    if (!context.mounted || destination == null) return;
+                    destination.onTap(context);
                   },
                 );
               },
