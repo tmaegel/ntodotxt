@@ -169,8 +169,7 @@ class TodoDialogWrapper extends StatelessWidget {
                 final bool confirm = await ConfirmationDialog.dialog(
                   context: context,
                   title: 'Save todo',
-                  message:
-                      'Todo contains unsaved changes. These will be irrecoverably lost.',
+                  message: 'Todo contains unsaved changes. These will be irrecoverably lost.',
                   actionLabel: 'Save',
                   cancelLabel: 'Discard',
                 );

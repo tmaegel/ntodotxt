@@ -1,34 +1,31 @@
 {
-    "name": "Flutter",
-    "dockerFile": "Dockerfile",
-    "features": {},
-    "customizations": {
-        "vscode": {
-            "extensions": [
-                "Dart-Code.dart-code",
-                "Dart-Code.flutter"
-            ],
-            "settings": {
-                "[dart]": {
-                    "editor.formatOnSave": true,
-                    "editor.codeActionsOnSave": {
-                        "source.fixAll": "explicit",
-                        "source.organizeImports": "explicit"
-                    },
-                    "editor.selectionHighlight": false,
-                    "editor.tabCompletion": "onlySnippets",
-                    "editor.wordBasedSuggestions": "off"
-                },
-                "[shellscript]": {
-                    "editor.formatOnSave": true,
-                    "editor.codeActionsOnSave": {
-                        "source.fixAll.shellcheck": "explicit"
-                    }
-                }
-            }
+  "name": "Flutter",
+  "dockerFile": "Dockerfile",
+  "features": {},
+  "customizations": {
+    "vscode": {
+      "extensions": ["Dart-Code.dart-code", "Dart-Code.flutter"],
+      "settings": {
+        "[dart]": {
+          "editor.formatOnSave": true,
+          "editor.codeActionsOnSave": {
+            "source.fixAll": "explicit",
+            "source.organizeImports": "explicit"
+          },
+          "editor.selectionHighlight": false,
+          "editor.tabCompletion": "onlySnippets",
+          "editor.wordBasedSuggestions": "off"
+        },
+        "[shellscript]": {
+          "editor.formatOnSave": true,
+          "editor.codeActionsOnSave": {
+            "source.fixAll.shellcheck": "explicit"
+          }
         }
-    },
-    "mounts": [
-        "source=${localEnv:HOME}/.ssh,target=/home/vscode/.ssh,type=bind,readonly"
-    ]
+      }
+    }
+  },
+  "mounts": [
+    "source=${localEnv:HOME}/.ssh,target=/home/vscode/.ssh,type=bind,readonly"
+  ]
 }

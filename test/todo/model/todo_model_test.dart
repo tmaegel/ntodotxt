@@ -265,8 +265,7 @@ void main() {
 
         test('full todo', () {
           final Todo todo = Todo.fromString(
-            value:
-                'x 2022-11-16 (A) 2022-11-01 Write some tests +project @context due:2022-12-31',
+            value: 'x 2022-11-16 (A) 2022-11-01 Write some tests +project @context due:2022-12-31',
           );
           expect(todo.completion, true);
           expect(todo.completionDate, DateTime(2022, 11, 16));
@@ -316,8 +315,7 @@ void main() {
         });
         test('incompleted full todo', () {
           final todo = Todo.fromString(
-            value:
-                '(A) 2022-11-16 Write some tests +project @context due:2022-12-31',
+            value: '(A) 2022-11-16 Write some tests +project @context due:2022-12-31',
           );
           expect(todo.priority, Priority.A);
         });
@@ -337,8 +335,7 @@ void main() {
         });
         test('completed full todo', () {
           final todo = Todo.fromString(
-            value:
-                'x 2022-11-16 (A) 2022-11-01 Write some tests +project @context due:2022-12-31',
+            value: 'x 2022-11-16 (A) 2022-11-01 Write some tests +project @context due:2022-12-31',
           );
           expect(todo.priority, Priority.A);
         });
@@ -373,8 +370,7 @@ void main() {
         });
         test('completed full todo', () {
           final todo = Todo.fromString(
-            value:
-                'x 2022-11-16 2022-11-01 Write some tests +project @context due:2022-12-31',
+            value: 'x 2022-11-16 2022-11-01 Write some tests +project @context due:2022-12-31',
           );
           expect(todo.priority, Priority.none);
         });
@@ -411,8 +407,7 @@ void main() {
         });
         test('incompleted full todo', () {
           final todo = Todo.fromString(
-            value:
-                '(A) 2022-11-01 Write some tests +project @context due:2022-12-31',
+            value: '(A) 2022-11-01 Write some tests +project @context due:2022-12-31',
           );
           expect(todo.creationDate, DateTime.parse('2022-11-01'));
         });
@@ -430,8 +425,7 @@ void main() {
         });
         test('completed full todo', () {
           final todo = Todo.fromString(
-            value:
-                'x 2022-11-16 (A) 2022-11-01 Write some tests +project @context due:2022-12-31',
+            value: 'x 2022-11-16 (A) 2022-11-01 Write some tests +project @context due:2022-12-31',
           );
           expect(todo.creationDate, DateTime.parse('2022-11-01'));
         });
@@ -458,8 +452,7 @@ void main() {
         });
         test('completed full todo', () {
           final todo = Todo.fromString(
-            value:
-                'x 2022-11-16 (A) 2022-11-01 Write some tests +project @context due:2022-12-31',
+            value: 'x 2022-11-16 (A) 2022-11-01 Write some tests +project @context due:2022-12-31',
           );
           expect(todo.completionDate, DateTime.parse('2022-11-16'));
         });
@@ -475,8 +468,7 @@ void main() {
         });
         test('incompleted full todo', () {
           final todo = Todo.fromString(
-            value:
-                '(A) 2022-11-01 Write some tests +project @context due:2022-12-31',
+            value: '(A) 2022-11-01 Write some tests +project @context due:2022-12-31',
           );
           expect(todo.completionDate, null);
         });
@@ -569,22 +561,19 @@ void main() {
       });
       test('incompleted with priority full todo', () {
         final todo = Todo.fromString(
-          value:
-              '(A) 2022-11-01 Write some tests +project @context due:2022-12-31',
+          value: '(A) 2022-11-01 Write some tests +project @context due:2022-12-31',
         );
         expect(todo.projects, ['project']);
       });
       test('completed full todo', () {
         final todo = Todo.fromString(
-          value:
-              'x 2022-11-16 2022-11-01 Write some tests +project @context due:2022-12-31',
+          value: 'x 2022-11-16 2022-11-01 Write some tests +project @context due:2022-12-31',
         );
         expect(todo.projects, ['project']);
       });
       test('completed with priority full todo', () {
         final todo = Todo.fromString(
-          value:
-              'x 2022-11-16 (A) 2022-11-01 Write some tests +project @context due:2022-12-31',
+          value: 'x 2022-11-16 (A) 2022-11-01 Write some tests +project @context due:2022-12-31',
         );
         expect(todo.projects, ['project']);
       });
@@ -637,22 +626,19 @@ void main() {
       });
       test('incompleted with priority full todo', () {
         final todo = Todo.fromString(
-          value:
-              '(A) 2022-11-01 Write some tests +project @context due:2022-12-31',
+          value: '(A) 2022-11-01 Write some tests +project @context due:2022-12-31',
         );
         expect(todo.contexts, ['context']);
       });
       test('completed full todo', () {
         final todo = Todo.fromString(
-          value:
-              'x 2022-11-16 2022-11-01 Write some tests +project @context due:2022-12-31',
+          value: 'x 2022-11-16 2022-11-01 Write some tests +project @context due:2022-12-31',
         );
         expect(todo.contexts, ['context']);
       });
       test('completed with priority full todo', () {
         final todo = Todo.fromString(
-          value:
-              'x 2022-11-16 (A) 2022-11-01 Write some tests +project @context due:2022-12-31',
+          value: 'x 2022-11-16 (A) 2022-11-01 Write some tests +project @context due:2022-12-31',
         );
         expect(todo.contexts, ['context']);
       });
@@ -726,22 +712,19 @@ void main() {
       });
       test('incompleted with priority full todo', () {
         final todo = Todo.fromString(
-          value:
-              '(A) 2022-11-01 Write some tests +project @context due:2022-12-31',
+          value: '(A) 2022-11-01 Write some tests +project @context due:2022-12-31',
         );
         expect(todo.keyValues, {'due:2022-12-31'});
       });
       test('completed full todo', () {
         final todo = Todo.fromString(
-          value:
-              'x 2022-11-16 2022-11-01 Write some tests +project @context due:2022-12-31',
+          value: 'x 2022-11-16 2022-11-01 Write some tests +project @context due:2022-12-31',
         );
         expect(todo.keyValues, {'due:2022-12-31'});
       });
       test('completed with priority full todo', () {
         final todo = Todo.fromString(
-          value:
-              'x 2022-11-16 (A) 2022-11-01 Write some tests +project @context due:2022-12-31',
+          value: 'x 2022-11-16 (A) 2022-11-01 Write some tests +project @context due:2022-12-31',
         );
         expect(todo.keyValues, {'due:2022-12-31'});
       });
@@ -759,8 +742,7 @@ void main() {
         });
         test('incompleted full todo', () {
           final todo = Todo.fromString(
-            value:
-                '(A) 2022-11-01 Write some tests +project @context due:2022-12-31',
+            value: '(A) 2022-11-01 Write some tests +project @context due:2022-12-31',
           );
           expect(
             todo.description,
@@ -779,8 +761,7 @@ void main() {
         });
         test('completed full todo', () {
           final todo = Todo.fromString(
-            value:
-                'x 2022-11-16 (A) 2022-11-01 Write some tests +project @context due:2022-12-31',
+            value: 'x 2022-11-16 (A) 2022-11-01 Write some tests +project @context due:2022-12-31',
           );
           expect(
             todo.description,
@@ -892,8 +873,7 @@ void main() {
     });
     test('full todo with multiple whitespace', () {
       final todo = Todo.fromString(
-        value:
-            'x  2022-11-16  (A)  2022-11-01  Write some tests +project @context due:2022-12-31',
+        value: 'x  2022-11-16  (A)  2022-11-01  Write some tests +project @context due:2022-12-31',
       );
       expect(
         todo.toString(),
