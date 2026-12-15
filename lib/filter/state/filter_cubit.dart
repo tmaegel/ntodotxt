@@ -13,12 +13,10 @@ class FilterCubit extends Cubit<FilterState> {
   final FilterRepository _filterRepository;
 
   FilterCubit({
-    required SettingRepository settingRepository,
-    required FilterRepository filterRepository,
+    required this._settingRepository,
+    required this._filterRepository,
     Filter? filter,
-  }) : _settingRepository = settingRepository,
-       _filterRepository = filterRepository,
-       super(
+  }) : super(
          filter == null
              ? FilterLoading(filter: const Filter())
              : FilterSaved(filter: filter),

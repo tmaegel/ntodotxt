@@ -4,8 +4,8 @@ import 'dart:async';
 import 'dart:io' show Platform;
 
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ntodotxt/drawer/state/drawer_cubit.dart';
 
 class PlatformInfo {

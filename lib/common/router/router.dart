@@ -1,7 +1,7 @@
 // coverage:ignore-file
 
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ntodotxt/adaptive_layout/widget/adaptive_layout.dart';
 import 'package:ntodotxt/app_info/page/app_details_page.dart';
 import 'package:ntodotxt/filter/model/filter_model.dart';

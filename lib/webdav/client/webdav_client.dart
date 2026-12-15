@@ -183,6 +183,11 @@ class WebDAVClient {
           'CONNECTION ERROR',
           'Server cannot be reached',
         );
+      case DioExceptionType.transformTimeout:
+        return (
+          'CONNECTION ERROR',
+          'Server timeout',
+        );
       case DioExceptionType.unknown:
         return (
           'UNKNOWN ERROR',

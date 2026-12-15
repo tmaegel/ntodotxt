@@ -1,6 +1,6 @@
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ntodotxt/common/constants/app.dart';
 import 'package:ntodotxt/common/misc.dart';
 import 'package:ntodotxt/common/widget/app_bar.dart';
@@ -376,8 +376,7 @@ class _BaseUrlFieldState extends State<BaseUrlField> {
         onPressed: () => InfoDialog.dialog(
           context: context,
           title: 'Path',
-          message:
-              '''The username is not automatically appended to the path. In some cases path containing the username is expected, in others this causes an error.
+          message: '''The username is not automatically appended to the path. In some cases path containing the username is expected, in others this causes an error.
 
 Please check the requirements of your webdav server.''',
         ),
@@ -591,8 +590,7 @@ class _RemotePathInputState extends State<RemotePathInput> {
             onPressed: () => InfoDialog.dialog(
               context: context,
               title: 'Remote path',
-              message:
-                  'This remote path is appended to the base path of the server connection. This makes it possible to define a user-defined path for the todo files.',
+              message: 'This remote path is appended to the base path of the server connection. This makes it possible to define a user-defined path for the todo files.',
             ),
           ),
         );

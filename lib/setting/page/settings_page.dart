@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ntodotxt/common/misc.dart' show PopScopeDrawer;
 import 'package:ntodotxt/common/widget/app_bar.dart';
 import 'package:ntodotxt/common/widget/confirm_dialog.dart';
@@ -212,8 +212,7 @@ class LocalPathSettingsItem extends StatelessWidget {
           onTap: () => InfoDialog.dialog(
             context: context,
             title: 'Local path',
-            message:
-                'Changing this value after initializing the app is not supported.\n\nIf you want to change this value, you must reinitialize the app.',
+            message: 'Changing this value after initializing the app is not supported.\n\nIf you want to change this value, you must reinitialize the app.',
           ),
         );
       },
@@ -231,13 +230,10 @@ class RemotePathSettingsItem extends StatelessWidget {
         return Visibility(
           visible: loginState is LoginWebDAV,
           child: BlocBuilder<TodoFileCubit, TodoFileState>(
-            buildWhen:
-                (
-                  TodoFileState previousTodoFileState,
-                  TodoFileState todoFileState,
-                ) =>
-                    previousTodoFileState.remotePath !=
-                    todoFileState.remotePath,
+            buildWhen: (
+              TodoFileState previousTodoFileState,
+              TodoFileState todoFileState,
+            ) => previousTodoFileState.remotePath != todoFileState.remotePath,
             builder: (BuildContext context, TodoFileState todoFileState) {
               return ListTile(
                 title: const Text('Remote path'),
@@ -245,8 +241,7 @@ class RemotePathSettingsItem extends StatelessWidget {
                 onTap: () => InfoDialog.dialog(
                   context: context,
                   title: 'Remote path',
-                  message:
-                      'Changing this value after initializing the app is not supported.\n\nIf you want to change this value, you must reinitialize the app.',
+                  message: 'Changing this value after initializing the app is not supported.\n\nIf you want to change this value, you must reinitialize the app.',
                 ),
               );
             },
@@ -272,8 +267,7 @@ class TodoFilenameSettingsItem extends StatelessWidget {
           onTap: () => InfoDialog.dialog(
             context: context,
             title: 'Todo filename',
-            message:
-                'Changing this value after initializing the app is not supported.\n\nIf you want to change this value, you must reinitialize the app.',
+            message: 'Changing this value after initializing the app is not supported.\n\nIf you want to change this value, you must reinitialize the app.',
           ),
         );
       },

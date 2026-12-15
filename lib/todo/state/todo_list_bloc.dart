@@ -9,9 +9,8 @@ class TodoListBloc extends Bloc<TodoListEvent, TodoListState> {
   final TodoListRepository _repository;
 
   TodoListBloc({
-    required TodoListRepository repository,
-  }) : _repository = repository,
-       super(const TodoListLoading()) {
+    required this._repository,
+  }) : super(const TodoListLoading()) {
     on<TodoListSubscriptionRequested>(_onTodoListSubscriptionRequested);
     on<TodoListSynchronizationRequested>(_onTodoListSynchronizationRequested);
     on<TodoListTodoSubmitted>(_onTodoSubmitted);

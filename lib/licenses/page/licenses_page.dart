@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ntodotxt/common/widget/app_bar.dart';
 import 'package:ntodotxt/oss_licenses.dart';
 

@@ -1,10 +1,10 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ntodotxt/database/controller/database.dart';
 import 'package:ntodotxt/drawer/state/drawer_cubit.dart';
 import 'package:ntodotxt/filter/controller/filter_controller.dart'
@@ -179,15 +179,13 @@ void main() async {
     ),
     Todo(
       creationDate: today.subtract(const Duration(days: 2)),
-      description:
-          'Increase test +coverage for this +app +learnflutter @development @testing @productivity',
+      description: 'Increase test +coverage for this +app +learnflutter @development @testing @productivity',
     ),
     Todo(
       creationDate: today.subtract(const Duration(days: 2)),
       completion: true,
       completionDate: today.subtract(const Duration(days: 1)),
-      description:
-          'Write some tests for this +app +learnflutter @development @testing @productivity',
+      description: 'Write some tests for this +app +learnflutter @development @testing @productivity',
     ),
     Todo(
       creationDate: today.subtract(const Duration(days: 21)),

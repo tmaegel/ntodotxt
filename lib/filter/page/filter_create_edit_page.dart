@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ntodotxt/common/misc.dart' show SnackBarHandler;
 import 'package:ntodotxt/common/widget/app_bar.dart';
 import 'package:ntodotxt/common/widget/chip.dart';
@@ -135,8 +135,7 @@ class FilterDialogWrapper extends StatelessWidget {
                 final bool confirm = await ConfirmationDialog.dialog(
                   context: context,
                   title: 'Save filter',
-                  message:
-                      'Filter contains unsaved changes. These will be irrecoverably lost.',
+                  message: 'Filter contains unsaved changes. These will be irrecoverably lost.',
                   actionLabel: 'Save',
                   cancelLabel: 'Discard',
                 );
