@@ -1,5 +1,5 @@
 import 'package:ntodotxt/filter/model/filter_model.dart' show Filter;
-import 'package:ntodotxt/main.dart' show log;
+import 'package:ntodotxt/logger.dart';
 import 'package:ntodotxt/setting/model/setting_model.dart' show Setting;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 

@@ -1,9 +1,10 @@
 import 'dart:io';
 
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart'
-    hide GlobalMaterialLocalizations;
+    hide GlobalMaterialLocalizations, GlobalCupertinoLocalizations;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:logging/logging.dart';
 import 'package:material_ui/material_ui.dart';
@@ -23,6 +24,7 @@ import 'package:ntodotxt/filter/state/filter_list_event.dart';
 import 'package:ntodotxt/filter/state/filter_list_state.dart';
 import 'package:ntodotxt/filter/state/filter_state.dart';
 import 'package:ntodotxt/intro/page/intro_page.dart';
+import 'package:ntodotxt/logger.dart';
 import 'package:ntodotxt/login/state/login_cubit.dart';
 import 'package:ntodotxt/login/state/login_state.dart';
 import 'package:ntodotxt/setting/controller/setting_controller.dart';
@@ -40,9 +42,10 @@ import 'package:ntodotxt/todo_file/state/todo_file_state.dart';
 import 'package:ntodotxt/webdav/client/webdav_client.dart';
 import 'package:path/path.dart' as path;
 import 'package:path_provider/path_provider.dart';
+import 'package:saf/saf.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
-final Logger log = Logger('ntodotxt');
+final saf = Saf();
 const FlutterSecureStorage secureStorage = FlutterSecureStorage(
   // Pass the option to the constructor
   iOptions: IOSOptions(accessibility: KeychainAccessibility.first_unlock),
@@ -222,6 +225,7 @@ class InitialApp extends StatelessWidget {
       localizationsDelegates: [
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
       ],
       supportedLocales: [
         Locale('en'),
@@ -389,6 +393,7 @@ class CoreApp extends StatelessWidget {
                 localizationsDelegates: [
                   GlobalMaterialLocalizations.delegate,
                   GlobalWidgetsLocalizations.delegate,
+                  GlobalCupertinoLocalizations.delegate,
                 ],
                 supportedLocales: [
                   Locale('en'),
