@@ -32,14 +32,15 @@ import 'package:ntodotxt/setting/repository/setting_repository.dart'
     show SettingRepository;
 import 'package:ntodotxt/setting/state/interaction_settings_cubit.dart';
 import 'package:ntodotxt/setting/state/todo_settings_cubit.dart';
-import 'package:ntodotxt/todo/api/todo_list_api.dart';
 import 'package:ntodotxt/todo/repository/todo_list_repository.dart';
 import 'package:ntodotxt/todo/state/todo_list_bloc.dart';
 import 'package:ntodotxt/todo/state/todo_list_event.dart';
 import 'package:ntodotxt/todo/state/todo_list_state.dart';
+import 'package:ntodotxt/todo/storage/local_todo_file_storage.dart';
+import 'package:ntodotxt/todo/storage/todo_file_storage.dart';
+import 'package:ntodotxt/todo/storage/webdav_todo_file_storage.dart';
 import 'package:ntodotxt/todo_file/state/todo_file_cubit.dart';
 import 'package:ntodotxt/todo_file/state/todo_file_state.dart';
-import 'package:ntodotxt/webdav/client/webdav_client.dart';
 import 'package:path/path.dart' as path;
 import 'package:path_provider/path_provider.dart';
 import 'package:saf/saf.dart';
@@ -412,36 +413,37 @@ class CoreApp extends StatelessWidget {
     LoginState loginState,
     TodoFileState todoFileState,
   ) {
-    late TodoListApi api;
+    late TodoFileStorage storage;
     switch (loginState) {
       case LoginLocal():
         log.info('Use local backend');
         log.info('Using local todo file ${todoFileState.localTodoFilePath}');
-        api = LocalTodoListApi.fromString(
-          localFilePath: todoFileState.localTodoFilePath,
+        storage = LocalTodoFileStorage.fromString(
+          todoFileState.localTodoFilePath,
         );
       case LoginWebDAV():
         log.info('Use local+webdav backend');
         log.info('Using remote todo file ${todoFileState.localTodoFilePath}');
-        api = WebDAVTodoListApi.fromString(
-          localFilePath: todoFileState.localTodoFilePath,
-          remoteFilePath: todoFileState.remoteTodoFilePath,
-          client: WebDAVClient(
-            server: loginState.server,
-            path: loginState.path,
-            username: loginState.username,
-            password: loginState.password,
-            acceptUntrustedCert: loginState.acceptUntrustedCert,
-          ),
-        );
+        storage = WebdavTodoFileStorage();
+      // api = WebDAVTodoListApi.fromString(
+      //   localFilePath: todoFileState.localTodoFilePath,
+      //   remoteFilePath: todoFileState.remoteTodoFilePath,
+      //   client: WebDAVClient(
+      //     server: loginState.server,
+      //     path: loginState.path,
+      //     username: loginState.username,
+      //     password: loginState.password,
+      //     acceptUntrustedCert: loginState.acceptUntrustedCert,
+      //   ),
+      // );
       default:
         log.info('Fallback to local backend');
         log.info('Using local todo file ${todoFileState.localTodoFilePath}');
-        api = LocalTodoListApi.fromString(
-          localFilePath: todoFileState.localTodoFilePath,
+        storage = LocalTodoFileStorage.fromString(
+          todoFileState.localTodoFilePath,
         );
     }
 
-    return TodoListRepository(api);
+    return TodoListRepository(storage);
   }
 }

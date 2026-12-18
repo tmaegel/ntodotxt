@@ -17,11 +17,11 @@ import 'package:ntodotxt/setting/controller/setting_controller.dart'
 import 'package:ntodotxt/setting/repository/setting_repository.dart'
     show SettingRepository;
 import 'package:ntodotxt/setting/state/interaction_settings_cubit.dart';
-import 'package:ntodotxt/todo/api/todo_list_api.dart';
 import 'package:ntodotxt/todo/page/todo_list_page.dart';
 import 'package:ntodotxt/todo/repository/todo_list_repository.dart';
 import 'package:ntodotxt/todo/state/todo_list_bloc.dart';
 import 'package:ntodotxt/todo/state/todo_list_event.dart';
+import 'package:ntodotxt/todo/storage/local_todo_file_storage.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 class TodoListPageMaterialApp extends StatelessWidget {
@@ -48,7 +48,7 @@ class TodoListPageMaterialApp extends StatelessWidget {
         RepositoryProvider<TodoListRepository>(
           create: (BuildContext context) {
             return TodoListRepository(
-              LocalTodoListApi.fromFile(localFile: localFile),
+              LocalTodoFileStorage(localFile),
             );
           },
         ),

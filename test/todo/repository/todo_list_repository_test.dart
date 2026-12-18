@@ -2,11 +2,11 @@ import 'dart:io';
 
 import 'package:file/memory.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ntodotxt/todo/api/todo_list_api.dart';
 import 'package:ntodotxt/todo/model/todo_model.dart';
 import 'package:ntodotxt/todo/repository/todo_list_repository.dart';
+import 'package:ntodotxt/todo/storage/local_todo_file_storage.dart';
 
-File mockTodoListFile(List<String> rawTodoList) {
+File createInMemoryTodoListFile(List<String> rawTodoList) {
   final MemoryFileSystem fs = MemoryFileSystem();
   final File file = fs.file('todo.txt');
   file.createSync();
@@ -18,31 +18,30 @@ File mockTodoListFile(List<String> rawTodoList) {
   return file;
 }
 
-TodoListRepository mockLocalTodoListRepository(File todoFile) {
-  final LocalTodoListApi api = LocalTodoListApi.fromFile(localFile: todoFile);
-  final TodoListRepository repository = TodoListRepository(api);
-
-  return repository;
-}
+TodoListRepository createTodoListRepository(File todoFile) =>
+    TodoListRepository(
+      LocalTodoFileStorage.fromFile(todoFile),
+    );
 
 void main() {
   late File todoFile;
   late TodoListRepository repository;
 
   setUp(() {
-    todoFile = mockTodoListFile([]);
-    repository = mockLocalTodoListRepository(todoFile);
+    todoFile = createInMemoryTodoListFile([]);
+    repository = createTodoListRepository(todoFile);
   });
 
-  group('LocalTodoListApi', () {
+  group('TodoListRepository', () {
     group('init()', () {
       test('initial file with initial todo', () async {
         const List<String> todoListStr = [
           '2023-11-23 Code something',
         ];
 
-        todoFile = mockTodoListFile(todoListStr);
-        repository = mockLocalTodoListRepository(todoFile);
+        todoFile = createInMemoryTodoListFile(todoListStr);
+        repository = createTodoListRepository(todoFile);
+        await repository.initSource();
 
         await expectLater(
           repository.getTodoList(),
@@ -62,8 +61,9 @@ void main() {
           '2023-11-11 TodoE',
         ];
 
-        todoFile = mockTodoListFile(todoListStr);
-        repository = mockLocalTodoListRepository(todoFile);
+        todoFile = createInMemoryTodoListFile(todoListStr);
+        repository = createTodoListRepository(todoFile);
+        await repository.initSource();
 
         await expectLater(
           repository.getTodoList(),
@@ -90,8 +90,35 @@ void main() {
         );
 
         await repository.readFromSource();
-        expect(await todoFile.readAsLines(), todoListStr);
+        await expectLater(
+          repository.getTodoList(),
+          emits(
+            [
+              for (final line in todoListStr) Todo.fromString(value: line),
+            ],
+          ),
+        );
       });
+      test(
+        'readFromSource skips empty lines with different line endings',
+        () async {
+          await todoFile.writeAsString(
+            '\r\n2023-11-23 First todo\r\n\n2023-11-24 Second todo\r'
+            '2023-11-25 Third todo\n\n',
+          );
+
+          await repository.readFromSource();
+
+          await expectLater(
+            repository.getTodoList(),
+            emits([
+              Todo.fromString(value: '2023-11-23 First todo'),
+              Todo.fromString(value: '2023-11-24 Second todo'),
+              Todo.fromString(value: '2023-11-25 Third todo'),
+            ]),
+          );
+        },
+      );
       test('writeToSource()', () async {
         final Todo todo = Todo.fromString(
           id: '1',
@@ -172,6 +199,7 @@ void main() {
             [todo2],
           ]),
         );
+        expect((await repository.getTodoList().first).single.id, todo.id);
 
         await repository.writeToSource();
         expect(

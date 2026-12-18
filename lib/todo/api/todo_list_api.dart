@@ -1,25 +1,21 @@
 import 'dart:async';
-import 'dart:io';
 
-import 'package:collection/collection.dart';
-import 'package:ntodotxt/main.dart' show log;
 import 'package:ntodotxt/todo/model/todo_model.dart';
 import 'package:ntodotxt/webdav/client/webdav_client.dart';
-import 'package:rxdart/subjects.dart';
 import 'package:webdav_client/webdav_client.dart' as webdav;
 
-class LocalFile {
-  final File file;
+// class LocalFile {
+//   final File file;
 
-  LocalFile(String path)
-    : file = File(path.replaceAllMapped(RegExp(r'\/{2,}'), (match) => '/'));
+//   LocalFile(String path)
+//     : file = File(path.replaceAllMapped(RegExp(r'\/{2,}'), (match) => '/'));
 
-  LocalFile.fromFile(this.file);
+//   LocalFile.fromFile(this.file);
 
-  String get path => file.uri.pathSegments.last;
+//   String get path => file.uri.pathSegments.last;
 
-  Future<DateTime> get lastModified async => await file.lastModified();
-}
+//   Future<DateTime> get lastModified async => await file.lastModified();
+// }
 
 class WebDAVFile {
   final String path;
@@ -62,216 +58,241 @@ abstract class TodoListApi {
   void deleteMultipleTodos(List<Todo> todos);
 }
 
-class LocalTodoListApi extends TodoListApi {
-  final LocalFile localFile;
+// class LocalTodoListApi extends TodoListApi {
+//   final TodoFileStorage storage;
 
-  LocalTodoListApi(this.localFile) {
-    if (localFile.file.existsSync() == false) {
-      log.fine('File ${localFile.path} does not exist. Creating.');
-      localFile.file.createSync();
-    } else {
-      log.fine('File ${localFile.path} exists already.');
-    }
-    updateList(readSync()); // Read synchrone here.
-  }
+//   /// Provides a [Stream] of all todos.
+//   // A special Streamcontroller that captures the latest item that has been
+//   // added to the controller, and emits that as the first item to any new listener.
+//   final BehaviorSubject<List<Todo>> controller =
+//       BehaviorSubject<List<Todo>>.seeded(const []);
 
-  LocalTodoListApi.fromString({
-    required String localFilePath,
-  }) : this(LocalFile(localFilePath));
+//   List<Todo> get _todoList => controller.value;
 
-  LocalTodoListApi.fromFile({
-    required File localFile,
-  }) : this(LocalFile.fromFile(localFile));
+//   LocalTodoListApi(this.storage);
 
-  /// Provides a [Stream] of all todos.
-  // A special Streamcontroller that captures the latest item that has been
-  // added to the controller, and emits that as the first item to any new listener.
-  final BehaviorSubject<List<Todo>> controller =
-      BehaviorSubject<List<Todo>>.seeded(const []);
+//   // LocalTodoListApi(this.localFile) {
+//   //   if (localFile.file.existsSync() == false) {
+//   //     log.fine('File ${localFile.path} does not exist. Creating.');
+//   //     localFile.file.createSync();
+//   //   } else {
+//   //     log.fine('File ${localFile.path} exists already.');
+//   //   }
+//   //   updateList(readSync()); // Read synchrone here.
+//   // }
 
-  List<Todo> get _todoList => controller.value;
+//   // LocalTodoListApi.fromString({
+//   //   required String localFilePath,
+//   // }) : this(LocalFile(localFilePath));
 
-  void updateList(List<Todo> todoList) {
-    // Update only if list does'nt match to prevent weird state changes.
-    if (const ListEquality().equals(_todoList, todoList) == false) {
-      log.fine('Update todo list.');
-      _dispatch(todoList);
-    } else {
-      log.fine('Skip update todo list. List matches with the previous one.');
-    }
-  }
+//   // LocalTodoListApi.fromFile({
+//   //   required File localFile,
+//   // }) : this(LocalFile.fromFile(localFile));
 
-  void _dispatch(List<Todo> todoList) {
-    controller.add(todoList);
-    log.finest(
-      'Updated todos ${[for (var todo in _todoList) todo]}',
-    );
-  }
+//   @override
+//   Future<void> initSource() async {
+//     log.info('Initialize todo file');
+//     await storage.initialize();
+//     await readFromSource();
+//   }
 
-  void dispose() {
-    controller.close();
-  }
+//   @override
+//   Future<void> readFromSource() async {
+//     final content = await storage.read();
 
-  List<Todo> _read(List<String> rawTodoList) {
-    return [
-      for (var t in rawTodoList)
-        if (t.isNotEmpty) Todo.fromString(value: t),
-    ];
-  }
+//     final todos = [
+//       for (final line in const LineSplitter().convert(content))
+//         if (line.isNotEmpty) Todo.fromString(value: line),
+//     ];
 
-  Future<List<Todo>> read() async {
-    log.info('Async-read todos from file');
-    return _read(await localFile.file.readAsLines());
-  }
+//     updateList(todos);
+//   }
 
-  List<Todo> readSync() {
-    log.info('Sync-read todos from file');
-    return _read(localFile.file.readAsLinesSync());
-  }
+//   @override
+//   Future<void> writeToSource() =>
+//       storage.write(_todoList.join(Platform.lineTerminator));
 
-  Future<void> write(String content) async {
-    log.info('Sync-write todos to file');
-    await localFile.file.writeAsString(content);
-  }
+//   void updateList(List<Todo> todoList) {
+//     // Update only if list does'nt match to prevent weird state changes.
+//     if (const ListEquality().equals(_todoList, todoList) == false) {
+//       log.fine('Update todo list.');
+//       _dispatch(todoList);
+//     } else {
+//       log.fine('Skip update todo list. List matches with the previous one.');
+//     }
+//   }
 
-  @override
-  Stream<List<Todo>> getTodoList() => controller.asBroadcastStream();
+//   void _dispatch(List<Todo> todoList) {
+//     controller.add(todoList);
+//     log.finest(
+//       'Updated todos ${[for (var todo in _todoList) todo]}',
+//     );
+//   }
 
-  @override
-  Future<void> initSource() async {
-    log.info('Initialize todo file');
-    if (await localFile.file.exists() == false) {
-      await localFile.file.create();
-    }
-  }
+//   void dispose() {
+//     controller.close();
+//   }
 
-  @override
-  Future<void> readFromSource() async => updateList(await read());
+//   List<Todo> _read(List<String> rawTodoList) {
+//     return [
+//       for (var t in rawTodoList)
+//         if (t.isNotEmpty) Todo.fromString(value: t),
+//     ];
+//   }
 
-  @override
-  Future<void> writeToSource() async => write(
-    _todoList.join(Platform.lineTerminator),
-  );
+//   Future<List<Todo>> read() async {
+//     log.info('Async-read todos from file');
+//     return _read(await localFile.file.readAsLines());
+//   }
 
-  @override
-  bool existsTodo(Todo todo) =>
-      _todoList.indexWhere((t) => t.id == todo.id) == -1 ? false : true;
+//   List<Todo> readSync() {
+//     log.info('Sync-read todos from file');
+//     return _read(localFile.file.readAsLinesSync());
+//   }
 
-  List<Todo> _save(List<Todo> todoList, Todo todo) {
-    int index = todoList.indexWhere((t) => t.id == todo.id);
-    if (index == -1) {
-      // If not exist save the todo.
-      log.info('Create new todo');
-      todoList.add(todo.copyWith());
-    } else {
-      // If exist update todo and merge changes only.
-      log.info('Update existing todo');
-      todoList[index] = Todo(
-        id: todoList[index].id, // Using existing id to prevent changes.
-        completion: todo.completion,
-        priority: todo.priority,
-        completionDate: todo.completionDate,
-        creationDate: todo.creationDate,
-        description: todo.description,
-      );
-    }
+//   Future<void> write(String content) async {
+//     log.info('Sync-write todos to file');
+//     await localFile.file.writeAsString(content);
+//   }
 
-    return todoList;
-  }
+//   @override
+//   Stream<List<Todo>> getTodoList() => controller.asBroadcastStream();
 
-  @override
-  void saveTodo(Todo todo) {
-    log.info('Save todo ${todo.id}');
-    List<Todo> todoList = [..._todoList];
-    updateList(_save(todoList, todo));
-  }
+//   // @override
+//   // Future<void> initSource() async {
+//   //   log.info('Initialize todo file');
+//   //   if (await localFile.file.exists() == false) {
+//   //     await localFile.file.create();
+//   //   }
+//   // }
 
-  @override
-  void saveMultipleTodos(List<Todo> todos) {
-    log.info('Save todos ${[for (var t in todos) t.id]}');
-    List<Todo> todoList = [..._todoList];
-    for (var todo in todos) {
-      todoList = _save(todoList, todo);
-    }
-    updateList(todoList);
-  }
+//   // @override
+//   // Future<void> readFromSource() async => updateList(await read());
 
-  List<Todo> _delete(List<Todo> todoList, Todo todo) {
-    todoList.removeWhere((t) => t.id == todo.id);
-    return todoList;
-  }
+//   // @override
+//   // Future<void> writeToSource() async => write(
+//   //   _todoList.join(Platform.lineTerminator),
+//   // );
 
-  @override
-  void deleteTodo(Todo todo) {
-    log.info('Delete todo ${todo.id}');
-    List<Todo> todoList = [..._todoList];
-    updateList(_delete(todoList, todo));
-  }
+//   @override
+//   bool existsTodo(Todo todo) =>
+//       _todoList.indexWhere((t) => t.id == todo.id) == -1 ? false : true;
 
-  @override
-  void deleteMultipleTodos(List<Todo> todos) {
-    log.info('Delete todos ${[for (var t in todos) t.id]}');
-    List<Todo> todoList = [..._todoList];
-    for (var todo in todos) {
-      todoList = _delete(todoList, todo);
-    }
-    updateList(todoList);
-  }
-}
+//   List<Todo> _save(List<Todo> todoList, Todo todo) {
+//     int index = todoList.indexWhere((t) => t.id == todo.id);
+//     if (index == -1) {
+//       // If not exist save the todo.
+//       log.info('Create new todo');
+//       todoList.add(todo.copyWith());
+//     } else {
+//       // If exist update todo and merge changes only.
+//       log.info('Update existing todo');
+//       todoList[index] = Todo(
+//         id: todoList[index].id, // Using existing id to prevent changes.
+//         completion: todo.completion,
+//         priority: todo.priority,
+//         completionDate: todo.completionDate,
+//         creationDate: todo.creationDate,
+//         description: todo.description,
+//       );
+//     }
 
-class WebDAVTodoListApi extends LocalTodoListApi {
-  final WebDAVFile remoteFile;
-  final WebDAVClient client;
+//     return todoList;
+//   }
 
-  WebDAVTodoListApi(
-    super.localFile,
-    this.remoteFile,
-    this.client,
-  );
+//   @override
+//   void saveTodo(Todo todo) {
+//     log.info('Save todo ${todo.id}');
+//     List<Todo> todoList = [..._todoList];
+//     updateList(_save(todoList, todo));
+//   }
 
-  WebDAVTodoListApi.fromString({
-    required String localFilePath,
-    required String remoteFilePath,
-    required WebDAVClient client,
-  }) : this(
-         LocalFile(localFilePath),
-         WebDAVFile(remoteFilePath, client),
-         client,
-       );
+//   @override
+//   void saveMultipleTodos(List<Todo> todos) {
+//     log.info('Save todos ${[for (var t in todos) t.id]}');
+//     List<Todo> todoList = [..._todoList];
+//     for (var todo in todos) {
+//       todoList = _save(todoList, todo);
+//     }
+//     updateList(todoList);
+//   }
 
-  @override
-  Future<void> initSource() async {
-    await super.initSource();
-    await client.ping();
-    if (await client.fileExists(filename: remoteFile.path)) {
-      await readFromSource();
-    } else {
-      await writeToSource();
-    }
-  }
+//   List<Todo> _delete(List<Todo> todoList, Todo todo) {
+//     todoList.removeWhere((t) => t.id == todo.id);
+//     return todoList;
+//   }
 
-  @override
-  Future<void> readFromSource() async {
-    await write(await downloadFromSource());
-    await super.readFromSource();
-  }
+//   @override
+//   void deleteTodo(Todo todo) {
+//     log.info('Delete todo ${todo.id}');
+//     List<Todo> todoList = [..._todoList];
+//     updateList(_delete(todoList, todo));
+//   }
 
-  @override
-  Future<void> writeToSource() async {
-    await super.writeToSource();
-    await uploadToSource();
-  }
+//   @override
+//   void deleteMultipleTodos(List<Todo> todos) {
+//     log.info('Delete todos ${[for (var t in todos) t.id]}');
+//     List<Todo> todoList = [..._todoList];
+//     for (var todo in todos) {
+//       todoList = _delete(todoList, todo);
+//     }
+//     updateList(todoList);
+//   }
+// }
 
-  Future<String> downloadFromSource() async {
-    log.info('Download todos from server');
-    return await client.download(filename: remoteFile.path);
-  }
+// class WebDAVTodoListApi extends LocalTodoListApi {
+//   final WebDAVFile remoteFile;
+//   final WebDAVClient client;
 
-  Future<void> uploadToSource() async {
-    log.info('Upload todos to server');
-    await client.upload(
-      filename: remoteFile.path,
-      content: _todoList.join(Platform.lineTerminator),
-    );
-  }
-}
+//   WebDAVTodoListApi(
+//     super.localFile,
+//     this.remoteFile,
+//     this.client,
+//   );
+
+//   WebDAVTodoListApi.fromString({
+//     required String localFilePath,
+//     required String remoteFilePath,
+//     required WebDAVClient client,
+//   }) : this(
+//          LocalFile(localFilePath),
+//          WebDAVFile(remoteFilePath, client),
+//          client,
+//        );
+
+//   @override
+//   Future<void> initSource() async {
+//     await super.initSource();
+//     await client.ping();
+//     if (await client.fileExists(filename: remoteFile.path)) {
+//       await readFromSource();
+//     } else {
+//       await writeToSource();
+//     }
+//   }
+
+//   @override
+//   Future<void> readFromSource() async {
+//     await write(await downloadFromSource());
+//     await super.readFromSource();
+//   }
+
+//   @override
+//   Future<void> writeToSource() async {
+//     await super.writeToSource();
+//     await uploadToSource();
+//   }
+
+//   Future<String> downloadFromSource() async {
+//     log.info('Download todos from server');
+//     return await client.download(filename: remoteFile.path);
+//   }
+
+//   Future<void> uploadToSource() async {
+//     log.info('Upload todos to server');
+//     await client.upload(
+//       filename: remoteFile.path,
+//       content: _todoList.join(Platform.lineTerminator),
+//     );
+//   }
+// }
