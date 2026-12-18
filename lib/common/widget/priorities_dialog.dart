@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ntodotxt/common/misc.dart';
 import 'package:ntodotxt/common/widget/buttons.dart';
 import 'package:ntodotxt/common/widget/chip.dart';

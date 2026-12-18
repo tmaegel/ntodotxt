@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ntodotxt/setting/state/interaction_settings_cubit.dart';
 import 'package:ntodotxt/setting/state/interaction_settings_state.dart';
 import 'package:ntodotxt/setting/state/todo_settings_cubit.dart';
@@ -43,13 +43,10 @@ class SwipeLeftActionEnabledSettingsItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<InteractionSettingsCubit, InteractionSettingsState>(
-      buildWhen:
-          (
-            InteractionSettingsState previousState,
-            InteractionSettingsState state,
-          ) =>
-              previousState.swipeLeftActionEnabled !=
-              state.swipeLeftActionEnabled,
+      buildWhen: (
+        InteractionSettingsState previousState,
+        InteractionSettingsState state,
+      ) => previousState.swipeLeftActionEnabled != state.swipeLeftActionEnabled,
       builder: (BuildContext context, InteractionSettingsState state) {
         return SwitchListTile(
           title: const Text('Enable swipe left action'),

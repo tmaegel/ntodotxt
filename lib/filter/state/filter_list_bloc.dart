@@ -7,9 +7,8 @@ import 'package:ntodotxt/filter/state/filter_list_state.dart';
 class FilterListBloc extends Bloc<FilterListEvent, FilterListState> {
   final FilterRepository _repository;
 
-  FilterListBloc({required FilterRepository repository})
-    : _repository = repository,
-      super(const FilterListLoading()) {
+  FilterListBloc({required this._repository})
+    : super(const FilterListLoading()) {
     on<FilterListSubscriped>(_onFilterListSubscriped);
     on<FilterListSynchronizationRequested>(_onFilterSynchronizationRequested);
     on<FilterListFilterDeleted>(_onFilterDeleted);

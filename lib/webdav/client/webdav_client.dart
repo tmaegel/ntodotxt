@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:dio/io.dart';
-import 'package:ntodotxt/main.dart' show log;
+import 'package:ntodotxt/logger.dart';
 import 'package:path/path.dart' as p;
 import 'package:webdav_client/webdav_client.dart' as webdav;
 
@@ -182,6 +182,11 @@ class WebDAVClient {
         return (
           'CONNECTION ERROR',
           'Server cannot be reached',
+        );
+      case DioExceptionType.transformTimeout:
+        return (
+          'CONNECTION ERROR',
+          'Server timeout',
         );
       case DioExceptionType.unknown:
         return (

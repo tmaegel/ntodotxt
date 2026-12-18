@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:ntodotxt/common/constants/app.dart';
-import 'package:ntodotxt/main.dart' show log;
+import 'package:ntodotxt/logger.dart';
 import 'package:ntodotxt/setting/model/setting_model.dart' show Setting;
 import 'package:ntodotxt/setting/repository/setting_repository.dart'
     show SettingRepository;

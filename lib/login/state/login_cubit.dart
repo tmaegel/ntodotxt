@@ -1,8 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:ntodotxt/login/state/login_state.dart';
 import 'package:ntodotxt/main.dart' show secureStorage;
-import 'package:ntodotxt/todo/api/todo_list_api.dart';
-import 'package:ntodotxt/webdav/client/webdav_client.dart';
 
 class LoginCubit extends Cubit<LoginState> {
   LoginCubit({
@@ -76,9 +74,9 @@ class LoginCubit extends Cubit<LoginState> {
     required String localTodoFilePath,
   }) async {
     try {
-      LocalTodoListApi.fromString(
-        localFilePath: localTodoFilePath,
-      ); // Check before login.
+      // LocalTodoListApi.fromString(
+      //   localFilePath: localTodoFilePath,
+      // ); // Check before login.
       await resetSecureStorage();
       await secureStorage.write(key: 'backend', value: Backend.local.name);
       emit(state.loginLocal());
@@ -97,21 +95,21 @@ class LoginCubit extends Cubit<LoginState> {
     required bool acceptUntrustedCert,
   }) async {
     try {
-      WebDAVClient client = WebDAVClient(
-        server: server,
-        path: path,
-        username: username,
-        password: password,
-        acceptUntrustedCert: acceptUntrustedCert,
-      );
-      WebDAVTodoListApi api = WebDAVTodoListApi.fromString(
-        localFilePath: localTodoFilePath,
-        remoteFilePath: remoteTodoFilePath,
-        client: client,
-      );
-      await api.client.ping();
-      await api.client.listFiles();
-      await resetSecureStorage();
+      // WebDAVClient client = WebDAVClient(
+      //   server: server,
+      //   path: path,
+      //   username: username,
+      //   password: password,
+      //   acceptUntrustedCert: acceptUntrustedCert,
+      // );
+      // WebDAVTodoListApi api = WebDAVTodoListApi.fromString(
+      //   localFilePath: localTodoFilePath,
+      //   remoteFilePath: remoteTodoFilePath,
+      //   client: client,
+      // );
+      // await api.client.ping();
+      // await api.client.listFiles();
+      // await resetSecureStorage();
       await secureStorage.write(key: 'backend', value: Backend.webdav.name);
       await secureStorage.write(key: 'server', value: server);
       await secureStorage.write(key: 'path', value: path);

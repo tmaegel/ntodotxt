@@ -282,15 +282,12 @@ class Todo extends Equatable {
   Todo._({
     required this.id,
     bool? completion,
-    Priority? priority,
+    this._priority,
     DateTime? completionDate,
-    DateTime? creationDate,
-    String? description,
+    this._creationDate,
+    this._description,
   }) : _completion = completion,
-       _priority = priority,
-       _completionDate = completionDate,
-       _creationDate = creationDate,
-       _description = description {
+       _completionDate = completionDate {
     // Validate completion date.
     if (completion == true) {
       if (completionDate == null) {

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ntodotxt/filter/model/filter_model.dart' show ListFilter;
 import 'package:ntodotxt/filter/state/filter_cubit.dart' show FilterCubit;
 

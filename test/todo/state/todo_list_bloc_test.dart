@@ -2,14 +2,14 @@ import 'dart:io';
 
 import 'package:file/memory.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ntodotxt/todo/api/todo_list_api.dart';
 import 'package:ntodotxt/todo/model/todo_model.dart';
 import 'package:ntodotxt/todo/repository/todo_list_repository.dart';
 import 'package:ntodotxt/todo/state/todo_list_bloc.dart';
 import 'package:ntodotxt/todo/state/todo_list_event.dart';
 import 'package:ntodotxt/todo/state/todo_list_state.dart';
+import 'package:ntodotxt/todo/storage/local_todo_file_storage.dart';
 
-File mockTodoListFile(List<String> rawTodoList) {
+File createInMemoryTodoListFile(List<String> rawTodoList) {
   final MemoryFileSystem fs = MemoryFileSystem();
   final File file = fs.file('todo.txt');
   file.createSync();
@@ -21,12 +21,10 @@ File mockTodoListFile(List<String> rawTodoList) {
   return file;
 }
 
-TodoListRepository mockLocalTodoListRepository(File todoFile) {
-  final LocalTodoListApi api = LocalTodoListApi.fromFile(localFile: todoFile);
-  final TodoListRepository repository = TodoListRepository(api);
-
-  return repository;
-}
+TodoListRepository createTodoListRepository(File todoFile) =>
+    TodoListRepository(
+      LocalTodoFileStorage.fromFile(todoFile),
+    );
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -36,8 +34,8 @@ void main() {
   late Todo todo;
 
   setUp(() {
-    todoFile = mockTodoListFile([]);
-    repository = mockLocalTodoListRepository(todoFile);
+    todoFile = createInMemoryTodoListFile([]);
+    repository = createTodoListRepository(todoFile);
   });
 
   group('Initial', () {

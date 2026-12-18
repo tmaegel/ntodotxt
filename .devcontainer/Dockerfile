@@ -1,7 +1,7 @@
 FROM mcr.microsoft.com/devcontainers/base:ubuntu-24.04
 
 ENV FLUTTER_CHANNEL="stable"
-ENV FLUTTER_VERSION="3.41.9"
+ENV FLUTTER_VERSION="3.50.3"
 ENV FLUTTER_HOME="/home/vscode/flutter"
 ENV ANDROID_HOME="/home/vscode/.android-sdk"
 ENV ANDROID_USER_HOME="/home/vscode/.android"
@@ -15,36 +15,16 @@ RUN apt-get update && \
 	apt-get install -y --no-install-recommends \
 	clang \
 	cmake \
-	curl \
-	dconf-gsettings-backend \
-	dconf-service \
-	gsettings-desktop-schemas \
-	ldd \
-	libcanberra-gtk-module \
-	libgl1-mesa-dri \
-	libglu1-mesa \
 	libgtk-3-dev \
-	liblzma-dev \
-	libpulse-dev \
-	libsecret-1-dev \
-	libsqlite3-dev \
-	libstdc++-12-dev \
-	libx11-xcb1 \
-	libxcb-cursor0 \
-	libxcb-xinerama0 \
-	libxkbcommon-x11-0 \
-	libxkbfile-dev \
-	llvm \
-	mesa-utils \
 	ninja-build \
 	openjdk-21-jdk-headless \
 	pkg-config \
-	unzip \
-	vim \
-	wget \
-	xdg-user-dirs \
-	xz-utils \
-	zip && \
+    curl \
+    git \
+    libglu1-mesa \
+    unzip \
+    xz-utils \
+    zip && \
 	apt-get clean -y && \
 	rm -rf /var/lib/apt/lists/*
 
@@ -57,11 +37,8 @@ RUN mkdir -p ${ANDROID_USER_HOME} ${ANDROID_HOME}/cmdline-tools && \
 RUN yes | sdkmanager --licenses && \
 	sdkmanager --update && \
 	sdkmanager platform-tools && \
-	sdkmanager emulator && \
 	sdkmanager "platforms;android-${ANDROID_PLATFORM_VERSION}" && \
-	sdkmanager "build-tools;${ANDROID_BUILD_TOOLS_VERSION}" && \
-	sdkmanager "${ANDROID_SYSTEM_IMAGE}" && \
-	echo | avdmanager create avd -n android-${ANDROID_PLATFORM_VERSION} -k "${ANDROID_SYSTEM_IMAGE}"
+	sdkmanager "build-tools;${ANDROID_BUILD_TOOLS_VERSION}"
 
 RUN chown -R vscode:vscode ${ANDROID_HOME} && \
 	chown -R vscode:vscode ${ANDROID_USER_HOME}

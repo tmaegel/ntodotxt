@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `saf` dependency
+
+### Changed
+
+- Bump `flutter` to 3.50.3
+
+### Removed
+
+- `file_picker` dependency
+- `permission_handler` dependency
+
 ## [0.21.1] - 2026-12-11
 
 ### Fix

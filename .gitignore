@@ -134,14 +134,3 @@ app.*.symbols
 
 docker-compose.yml
 .scannerwork/
-
-# devenv
-.devenv*
-devenv.local.nix
-
-# direnv
-.direnv
-
-# nix
-!flake.lock
-local.properties
